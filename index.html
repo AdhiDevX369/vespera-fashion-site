@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VESPERA · Evening wear for the hour after dark</title>
+<meta name="description" content="VESPERA is an evening-wear house. Every piece is cut and finished by hand in one atelier. Book a private fitting.">
+<meta name="theme-color" content="#0B0A09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B0A09'/><rect x='7' y='10' width='18' height='12' fill='none' stroke='%23F2EDE6' stroke-width='1.5'/><rect x='12' y='13.5' width='8' height='5' fill='%23A3263A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #0B0A09;
+    --sc-surface:    #15120F;
+    --sc-ink:        #F2EDE6;
+    --sc-ink-soft:   #C4B8A9;
+    --sc-accent:     #A3263A;
+    --sc-accent-ink: #FBF5EF;
+    --sc-font-display: "Bodoni Moda", "Didot", Georgia, serif;
+    --sc-font-text:    "Geist", system-ui, sans-serif;
+  }
+  body { letter-spacing: 0.005em; }
+
+  /* ── top bar: mark, the map, the one action ───────────────────────── */
+  .bar {
+    position: fixed; z-index: 400; inset: 0 0 auto 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: clamp(1rem, 2.2vw, 1.75rem) var(--sc-gutter);
+    pointer-events: none;
+  }
+  .bar > * { pointer-events: auto; }
+  .mark {
+    font-family: var(--sc-font-display); font-weight: 500; font-size: 1.15rem;
+    letter-spacing: 0.42em; color: var(--sc-ink); text-decoration: none;
+    text-shadow: 0 1px 14px rgb(11 10 9 / 0.7);
+  }
+  .bar__right { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
+  .cta {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem;
+    background: var(--sc-accent); color: var(--sc-accent-ink); text-decoration: none;
+    font-size: var(--sc-t-sm); font-weight: 500; letter-spacing: 0.04em;
+    border-radius: 2px; box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.8);
+    transition: background-color .25s ease, transform .25s ease;
+  }
+  .cta:hover { background: #B92E44; }
+  .cta:focus-visible, .map button:focus-visible, .mark:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
+
+  /* ── the signature: a map made of the frames you are flying through ─ */
+  .map { display: flex; align-items: center; gap: .9rem; }
+  .map__frames { width: 76px; height: 43px; flex: none; overflow: visible; }
+  .map__frames rect { fill: none; stroke: rgb(242 237 230 / 0.35); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .3s ease; }
+  .map__frames rect.is-here { stroke: var(--sc-ink); }
+  .map__frames rect.is-past { stroke: rgb(242 237 230 / 0.14); }
+  .map__frames .lens { stroke: #E05A6E; stroke-width: 1.5; }
+  .map ol { list-style: none; margin: 0; padding: 0; display: flex; gap: .15rem; }
+  .map button {
+    all: unset; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; padding: 0 .55rem;
+    font-size: var(--sc-t-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink-soft);
+    text-shadow: 0 1px 10px rgb(11 10 9 / 0.8);
+  }
+  .map button[aria-current="true"] { color: var(--sc-ink); }
+  .map button:hover { color: var(--sc-ink); }
+  .map__now { display: none; font-size: var(--sc-t-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink); }
+
+  /* ── copy ─────────────────────────────────────────────────────────── */
+  .sc-display { font-weight: 400; letter-spacing: -0.015em; }
+  .sc-display em { font-style: italic; }
+  .wordmark { font-family: var(--sc-font-display); font-size: var(--sc-t-sm); letter-spacing: .5em; color: var(--sc-ink-soft); margin: 0 0 1.1rem; text-transform: uppercase; }
+  .sc-copy.hero { max-width: min(24rem, 26vw); }
+  .hero h1 { font-size: clamp(2.4rem, 1.1rem + 3.3vw, 4.6rem); line-height: .98; margin: 0 0 1.4rem; }
+  .hero .sc-body, .look .sc-body { color: var(--sc-ink); opacity: .86; line-height: 1.65; }
+  .look h2 { margin: 0 0 1rem; max-width: 13ch; line-height: 1.02; }
+  .tag { display: block; font-size: var(--sc-t-xs); letter-spacing: .18em; text-transform: uppercase; color: var(--sc-ink-soft); margin-bottom: .9rem; }
+  .sc-copy { max-width: min(34rem, 44vw); }
+  .hush { max-width: 22rem; }
+  .hush p { font-family: var(--sc-font-display); font-style: italic; font-size: var(--sc-t-xl); line-height: 1.25; margin: 0; }
+  .finale h2 { font-size: var(--sc-t-3xl); line-height: 1; margin: 0 0 1.1rem; }
+  .finale .sc-body { margin-bottom: 1.8rem; color: var(--sc-ink); opacity: .86; }
+  .finale .cta { min-height: 52px; padding: 0 1.6rem; font-size: var(--sc-t-base); }
+  .finale small { display: block; margin-top: 2.4rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); letter-spacing: .04em; }
+
+  /* scrims sized to where the copy actually sits, not the whole frame */
+  .veil { position: absolute; pointer-events: none; opacity: 0; transition: opacity .1s linear; }
+  .veil--left  { inset: 0 auto 0 0; width: 58vw; background: radial-gradient(120% 90% at 0% 85%, rgb(11 10 9 / .93) 0%, rgb(11 10 9 / .74) 40%, transparent 76%); }
+  .veil--right { inset: 0 0 0 auto; width: 52vw; background: radial-gradient(110% 100% at 100% 80%, rgb(11 10 9 / .94) 0%, rgb(11 10 9 / .8) 42%, transparent 78%); }
+
+  .veil[data-veil="hero"] { width: 50vw; background: radial-gradient(105% 95% at 100% 82%, rgb(11 10 9 / .97) 0%, rgb(11 10 9 / .9) 46%, rgb(11 10 9 / .5) 66%, transparent 84%); }
+  .veil[data-veil="atelier"], .veil[data-veil="theatre"] { background: radial-gradient(115% 95% at 0% 82%, rgb(11 10 9 / .96) 0%, rgb(11 10 9 / .86) 44%, rgb(11 10 9 / .4) 66%, transparent 82%); }
+
+  /* ── the flight: five photographs, each one hidden inside the last, drawn on one canvas ── */
+  .flight { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 90; background: var(--sc-canvas); display: block; }
+
+  /* ── hero foreground plane: rain, nearer than everything ─────────── */
+  .rain { position: fixed; inset: -4vh -4vw; z-index: 150; pointer-events: none; width: 108vw; height: 108vh; }
+
+  @media (max-width: 760px) {
+    .map ol { display: none; }
+    .map__now { display: inline; }
+    .map { gap: .6rem; }
+    .map__frames { width: 52px; height: 29px; }
+    .bar .cta { display: none; }
+    .sc-copy { max-width: none; }
+    .sc-copy.hero { max-width: none; }
+    .hero h1 { font-size: var(--sc-t-2xl); }
+    .finale h2 { font-size: var(--sc-t-2xl); }
+    .veil--left, .veil--right, .veil[data-veil] { inset: auto 0 0 0; width: 100%; height: 72vh; background: linear-gradient(0deg, rgb(11 10 9 / .92) 0%, rgb(11 10 9 / .75) 45%, transparent 100%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .rain { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="VESPERA, back to the street">VESPERA</a>
+  <div class="bar__right">
+    <nav class="map" aria-label="Where you are">
+      <svg class="map__frames" viewBox="0 0 76 43" aria-hidden="true">
+        <rect data-f="0" x="0.5" y="0.5" width="75" height="42"/>
+        <rect data-f="1" x="11" y="6.4" width="54" height="30.3"/>
+        <rect data-f="2" x="18.5" y="10.6" width="39" height="21.9"/>
+        <rect data-f="3" x="24" y="13.7" width="28" height="15.7"/>
+        <rect data-f="4" x="28" y="16" width="20" height="11.2"/>
+        <rect class="lens" x="0.5" y="0.5" width="75" height="42"/>
+      </svg>
+      <span class="map__now" aria-live="polite">Street</span>
+      <ol>
+        <li><button type="button" data-go="0" aria-current="true">Street</button></li>
+        <li><button type="button" data-go="1">Atelier</button></li>
+        <li><button type="button" data-go="2">Mirror</button></li>
+        <li><button type="button" data-go="3">Theatre</button></li>
+        <li><button type="button" data-go="4">Stage</button></li>
+      </ol>
+    </nav>
+    <a class="cta" href="#fitting">Book a private fitting</a>
+  </div>
+</header>
+
+<canvas class="rain" aria-hidden="true"></canvas>
+
+<main id="top" data-sc-mode="worldflight" data-sc-seam="0.02" data-sc-lerp="0.12">
+
+  <div data-sc-world>
+    <!-- The engine keeps these five legs for the track, the copy windows and the
+         waypoint numbers. They hold no media: the picture is the live stack below. -->
+    <div data-sc-segment data-sc-w="1.3" data-sc-waypoint="Street"></div>
+    <div data-sc-segment data-sc-w="1.3" data-sc-waypoint="Atelier"></div>
+    <div data-sc-segment data-sc-w="1.2" data-sc-waypoint="Mirror"></div>
+    <div data-sc-segment data-sc-w="1.8" data-sc-waypoint="Theatre"></div>
+    <div data-sc-segment data-sc-w="1.0" data-sc-waypoint="Stage"></div>
+    <canvas class="flight" aria-hidden="true"></canvas>
+  </div>
+
+  <div data-sc-world-copy>
+    <div class="veil veil--right" data-veil="hero"></div>
+    <div class="veil veil--left" data-veil="atelier"></div>
+    <div class="veil veil--right" data-veil="hush"></div>
+    <div class="veil veil--left" data-veil="theatre"></div>
+    <div class="veil veil--left" data-veil="finale"></div>
+
+    <div class="sc-copy sc-copy--trail hero" data-sc-copy data-sc-window="0 0.058 0 0.6" data-for="hero">
+      <p class="wordmark">Vespera · Low Light</p>
+      <h1 class="sc-display">Dressed for the hour <em>after dark.</em></h1>
+      <p class="sc-body">Evening wear from a single atelier, cut by hand and fitted to one person at a time.</p>
+    </div>
+
+    <div class="sc-copy sc-copy--lead look" data-sc-copy data-sc-window="0.235 0.36" data-for="atelier">
+      <span class="tag">The atelier</span>
+      <h2 class="sc-display sc-display--md">Cut by hand, <em>in one room.</em></h2>
+      <p class="sc-body">Every pattern is drafted on paper, every seam finished by hand. The ivory tuxedo is fitted on the body, never the form, before it leaves this table.</p>
+    </div>
+
+    <div class="sc-copy sc-copy--trail hush" data-sc-copy data-sc-window="0.455 0.57" data-for="hush">
+      <p>The doors are already open.</p>
+    </div>
+
+    <div class="sc-copy sc-copy--lead look" data-sc-copy data-sc-window="0.62 0.8" data-for="theatre">
+      <span class="tag">The collection</span>
+      <h2 class="sc-display sc-display--md">Made for the moment <em>the room goes quiet.</em></h2>
+      <p class="sc-body">Liquid silver sequins, oxblood velvet, black silk faille. Five looks, each one made to order in the atelier you just walked through.</p>
+    </div>
+
+    <div class="sc-copy sc-copy--lead finale" id="fitting" data-sc-copy data-sc-window="0.862 1 0.3 0" data-for="finale">
+      <h2 class="sc-display">Your fitting, <em>by appointment.</em></h2>
+      <p class="sc-body">An hour in the atelier, after closing. We measure, you choose the cloth, and the piece is made for you alone.</p>
+      <a class="cta" href="mailto:atelier@vespera.example?subject=Private%20fitting">Book a private fitting</a>
+      <small>VESPERA atelier · Evening wear, made to order · By appointment only</small>
+    </div>
+  </div>
+
+  <div data-sc-spacer aria-hidden="true"></div>
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document);
+
+/* the spacer is sized once at mount; re-measure after load and fonts */
+function relayout() { dispatchEvent(new Event('resize')); }
+addEventListener('load', relayout);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WEIGHTS = [1.3, 1.3, 1.2, 1.8, 1.0];
+const NAMES = ['Street', 'Atelier', 'Mirror', 'Theatre', 'Stage'];
+const starts = WEIGHTS.reduce((a, w, i) => (a.push(i ? a[i - 1] + WEIGHTS[i - 1] : 0), a), []);
+
+/* ── the camera ───────────────────────────────────────────────────────────
+   Each photograph holds the next one inside a frame (window, mirror, door,
+   proscenium) at exactly the same place. D runs 0..5 along the whole page:
+   0 to 4 is four zooms through those frames, 4 to 5 is the slow settle on stage.
+   Everything is computed from one number, so a join between scenes is just a
+   point on a smooth curve, never a switch. */
+const IW = 2720, IH = 1530;
+const RH = 512, RW = RH * IW / IH;                  // the frame each scene sits in (measured)
+const RX = 1358 - RW / 2, RY = 764 - RH / 2;
+const r = RH / IH;                                    // ~1/3: one zoom per scene
+const FX = IW / 2 + (RX + RW / 2 - IW / 2) / (1 - r); // the point the zoom flows toward
+const FY = IH / 2 + (RY + RH / 2 - IH / 2) / (1 - r);
+const MODEL = [0.27, 0.77, 0.21, 0.76, 0.5];          // where each look stands, as a fraction of width
+const SRC = ['assets/l1.jpg', 'assets/l2.jpg', 'assets/l3.jpg', 'assets/l4.jpg', 'assets/l5.jpg'];
+const art = SRC.map(() => null);          // decoded scenes; inner ones carry a soft edge
+function feather(im) {
+  // the inner scene melts into the frame around it instead of sitting on it
+  const c = document.createElement('canvas'); c.width = IW; c.height = IH;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0, IW, IH);
+  g.globalCompositeOperation = 'destination-in';
+  const fx = IW * 0.011, fy = IH * 0.019;
+  let gr = g.createLinearGradient(0, 0, IW, 0);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(fx / IW, '#000'); gr.addColorStop(1 - fx / IW, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, IW, IH);
+  gr = g.createLinearGradient(0, 0, 0, IH);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(fy / IH, '#000'); gr.addColorStop(1 - fy / IH, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, IW, IH);
+  return c;
+}
+SRC.forEach((src, i) => {
+  const im = new Image(); im.decoding = 'async'; im.src = src;
+  im.decode().then(() => { art[i] = i === 0 ? im : feather(im); lastD = -1; }).catch(() => {});
+});
+const stage = document.querySelector('.flight'), ctx = stage.getContext('2d', { alpha: false });
+function fit() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  stage.width = Math.round(innerWidth * dpr); stage.height = Math.round(innerHeight * dpr);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+}
+fit(); addEventListener('resize', fit);
+const smooth = t => t * t * (3 - 2 * t);
+
+/* scroll (in viewport-heights) to depth D, through a monotone cubic so the
+   speed never jumps at a join even though the theatre owns more scroll */
+const KU = [0, ...WEIGHTS.map((w, i) => starts[i] + w)], KD = [0, 1, 2, 3, 4, 5];
+const KM = (() => {
+  const d = KU.slice(1).map((u, i) => (KD[i + 1] - KD[i]) / (u - KU[i]));
+  const m = KU.map((_, i) => i === 0 ? d[0] : i === KU.length - 1 ? d[d.length - 1] * 0.4 : (d[i - 1] + d[i]) / 2);
+  for (let i = 0; i < d.length; i++) {           // Fritsch-Carlson: keep it monotone
+    const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+    if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+  }
+  return m;
+})();
+function depth(u) {
+  if (u <= 0) return 0;
+  if (u >= KU[KU.length - 1]) return 5;
+  let i = 0; while (u > KU[i + 1]) i++;
+  const h = KU[i + 1] - KU[i], t = (u - KU[i]) / h, t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * KD[i] + (t3 - 2 * t2 + t) * h * KM[i] + (-2 * t3 + 3 * t2) * KD[i + 1] + (t3 - t2) * h * KM[i + 1];
+}
+
+let VW = innerWidth, VH = innerHeight;
+addEventListener('resize', () => { VW = innerWidth; VH = innerHeight; });
+
+/* camera rect, in the pixels of scene k, at progress t through that scene */
+function view(k, t, still) {
+  const aspect = VW / VH, portrait = aspect < 1;
+  let s, bx, by;
+  if (k < 4) {
+    s = Math.pow(r, t);
+    bx = FX + (IW / 2 - FX) * s; by = FY + (IH / 2 - FY) * s;
+  } else {
+    // keeps the zoom speed the theatre arrived with, then eases to a stop
+    s = Math.pow(r, 0.8 * (t - t * t / 2));
+    const px = IW / 2, py = FY + (IH * 0.6 - FY) * smooth(t);
+    bx = px + (IW / 2 - px) * s; by = py + (IH / 2 - py) * s;
+  }
+  let w, h;
+  if (aspect < IW / IH) { h = IH * s; w = h * aspect; } else { w = IW * s; h = w / aspect; }
+  let cx = bx, cy = by;
+  if (!still) {
+    const bump = Math.sin(Math.PI * t) ** 2;        // zero speed at both ends of a scene
+    const m = MODEL[k] * IW;
+    if (portrait) {
+      if (k === 0) { const e = smooth(t); cx = m * (1 - e) + bx * e; }   // phone opens on her
+      else if (k < 4) cx = bx + (m - bx) * 0.92 * bump;
+    } else if (k < 4) cx = bx + (MODEL[k] - 0.5) * IW * 0.05 * bump;
+  } else if (portrait && k === 0) cx = MODEL[0] * IW;
+  const x = Math.min(Math.max(cx - w / 2, 0), IW - w);
+  const y = Math.min(Math.max(cy - h / 2, 0), IH - h);
+  return { x, y, w, h };
+}
+
+/* draw scene i so that its pixel (0,0) lands at (tx,ty) in CSS px, at scale sc */
+function put(i, tx, ty, sc, op = 1) {
+  const im = art[i]; if (!im) return;
+  const k = stage.width / VW;
+  // crop to what is on screen, so a scene blown up 3x still draws only its visible part
+  const sx = Math.max(0, -tx / sc), sy = Math.max(0, -ty / sc);
+  const ex = Math.min(IW, (VW - tx) / sc), ey = Math.min(IH, (VH - ty) / sc);
+  if (ex <= sx || ey <= sy) return;
+  ctx.globalAlpha = op;
+  ctx.drawImage(im, sx, sy, ex - sx, ey - sy, (tx + sx * sc) * k, (ty + sy * sc) * k, (ex - sx) * sc * k, (ey - sy) * sc * k);
+  ctx.globalAlpha = 1;
+}
+
+function render(D) {
+  const k = Math.min(4, Math.floor(D)), t = D - k;
+  ctx.fillStyle = '#0B0A09'; ctx.fillRect(0, 0, stage.width, stage.height);
+  if (reduce) {
+    // no camera move: each scene holds still and dissolves into the next at the join
+    for (const [i, op] of [[k, 1], [k + 1, smooth(Math.min(1, Math.max(0, (t - 0.8) / 0.2)))]]) {
+      if (i > 4 || op <= 0) continue;
+      const v = view(i, 0, true), sc = VW / v.w;
+      put(i, -v.x * sc, -v.y * sc, sc, op);
+    }
+    return;
+  }
+  const v = view(k, t), sc = VW / v.w;
+  // the scene around this one, under the soft edge, while that edge is still in view
+  if (k > 0 && t < 0.1) {
+    const f = IW / RW;
+    put(k - 1, (-RX * f - v.x) * sc, (-RY * f - v.y) * sc, sc * f);
+  }
+  put(k, -v.x * sc, -v.y * sc, sc);
+  let ox = 0, oy = 0, f = 1;
+  for (let j = k + 1; j < 5; j++) {
+    ox += RX * f; oy += RY * f; f *= RW / IW;
+    if (IW * f * sc < 3) break;
+    put(j, (ox - v.x) * sc, (oy - v.y) * sc, sc * f);
+  }
+}
+
+/* ── the map: nested frames, and a lens that shrinks through them as you travel ── */
+const frames = [...document.querySelectorAll('.map__frames rect[data-f]')];
+const lens = document.querySelector('.map__frames .lens');
+const buttons = [...document.querySelectorAll('.map button')];
+const now = document.querySelector('.map__now');
+const boxes = frames.map(r => ({ x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }));
+let seg = -1;
+function drawMap(D) {
+  const k = Math.min(4, Math.floor(D)), e = k === 4 ? 0 : D - k;
+  const a = boxes[k], b = boxes[Math.min(4, k + 1)];
+  const w = a.w * Math.pow(b.w / a.w, e), h = a.h * Math.pow(b.h / a.h, e);
+  const cx = a.x + a.w / 2 + (b.x + b.w / 2 - a.x - a.w / 2) * e, cy = a.y + a.h / 2 + (b.y + b.h / 2 - a.y - a.h / 2) * e;
+  lens.setAttribute('x', (cx - w / 2).toFixed(2)); lens.setAttribute('y', (cy - h / 2).toFixed(2));
+  lens.setAttribute('width', w.toFixed(2)); lens.setAttribute('height', h.toFixed(2));
+  const here = Math.min(4, Math.floor(D + 0.08));
+  if (here !== seg) {
+    seg = here;
+    frames.forEach((r, i) => { r.classList.toggle('is-here', i === here); r.classList.toggle('is-past', i < here); });
+    buttons.forEach((bt, i) => bt.setAttribute('aria-current', String(i === here)));
+    now.textContent = NAMES[here];
+  }
+}
+buttons.forEach(bt => bt.addEventListener('click', () => {
+  const i = +bt.dataset.go;
+  const into = i === 0 ? 0 : i === 4 ? 0.75 : 0.45;     // land where that stop's copy is open
+  scrollTo({ top: (starts[i] + WEIGHTS[i] * into) * VH, behavior: reduce ? 'auto' : 'smooth' });
+}));
+
+/* ── scrims follow their copy block, only where the text is ── */
+const veils = [...document.querySelectorAll('[data-veil]')].map(v => [v, document.querySelector(`[data-for="${v.dataset.veil}"]`)]);
+function veil() { for (const [v, c] of veils) v.style.opacity = c.style.opacity || '0'; }
+
+/* ── hero foreground: rain, nearest plane, drifts against the pointer ── */
+const cv = document.querySelector('.rain'), g2 = cv.getContext('2d');
+let drops = [], px = 0, py = 0, tx = 0, ty = 0, dpr = 1;
+function size() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+  const n = Math.round(cv.clientWidth * cv.clientHeight / 9000);
+  drops = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), l: 10 + Math.random() * 26, s: .5 + Math.random() * .9, a: .05 + Math.random() * .14 }));
+}
+addEventListener('resize', size); size();
+addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5); ty = (e.clientY / innerHeight - .5); }, { passive: true });
+function rain(dt, D) {
+  const vis = Math.max(0, 1 - D / 0.7);                    // only on the street
+  cv.style.opacity = vis.toFixed(3);
+  if (vis <= 0) return;
+  px += (tx - px) * .06; py += (ty - py) * .06;
+  cv.style.transform = `translate3d(${(-px * 2.4).toFixed(2)}vw, ${(-py * 1.6).toFixed(2)}vh, 0) scale(${(1 + D * .7).toFixed(3)})`;
+  const W = cv.width, H = cv.height;
+  g2.clearRect(0, 0, W, H);
+  g2.lineWidth = dpr; g2.lineCap = 'round';
+  for (const d of drops) {
+    d.y += d.s * dt * 0.0011; if (d.y > 1.05) { d.y = -0.05; d.x = Math.random(); }
+    const x = d.x * W, y = d.y * H;
+    g2.strokeStyle = `rgba(214,226,230,${d.a})`;
+    g2.beginPath(); g2.moveTo(x, y); g2.lineTo(x - d.l * .12 * dpr, y + d.l * dpr); g2.stroke();
+  }
+}
+
+/* ── one loop: the camera eases toward the scroll position, frame-rate independent ── */
+let us = scrollY / VH, last = performance.now(), lastD = -1;
+function tick(now_) {
+  const dt = Math.min(64, now_ - last); last = now_;
+  const u = scrollY / VH;
+  us = reduce ? u : us + (u - us) * (1 - Math.exp(-dt / 140));
+  if (Math.abs(u - us) < 1e-5) us = u;
+  const D = depth(us);
+  if (D !== lastD) { render(D); drawMap(D); lastD = D; }
+  veil();
+  if (!reduce) rain(dt, D);
+  requestAnimationFrame(tick);
+}
+addEventListener('resize', () => { lastD = -1; });
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
