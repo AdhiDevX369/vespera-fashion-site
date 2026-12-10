@@ -236,7 +236,7 @@
 
 
   /* ── the closet: pinned, the camera walks in to each stop ── */
-  .closet { position: relative; height: 560vh; }
+  .closet { position: relative; height: 1150vh; }
   .after > .closet + section::before, .after > .closet::before { display: none; }
   .closet__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .closet__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0d0908; }
@@ -245,53 +245,38 @@
   .closet [data-win].on { opacity: 1; visibility: visible; transform: none; }
   .closet__intro { position: absolute; left: var(--sc-gutter); bottom: clamp(3rem, 12vh, 7rem); max-width: 40rem; }
   .closet__h { font-size: clamp(2.6rem, 1.4rem + 4vw, 5.4rem); line-height: .98; margin: 0; text-shadow: 0 2px 30px rgb(0 0 0 / .6); }
-  .closet__card { position: absolute; left: var(--sc-gutter); bottom: clamp(2rem, 8vh, 4.5rem); width: min(27rem, calc(100% - 2 * var(--sc-gutter))); padding: 1.5rem 1.6rem 1.6rem; background: rgb(14 10 9 / .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--gold-soft); border-radius: 3px; box-shadow: 0 30px 80px -30px rgb(0 0 0 / .9); }
-  .closet__card--right { left: auto; right: var(--sc-gutter); bottom: auto; top: 6.5rem; }
   .closet__no { margin: 0 0 .6rem; font-size: var(--sc-t-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
   .closet__t { margin: 0 0 .7rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-2xl); line-height: 1.05; color: var(--sc-ink); }
   .closet__t em { color: #E9D7B8; }
-  .closet__card p:last-child { margin: 0; font-size: var(--sc-t-sm); line-height: 1.65; color: var(--sc-ink); opacity: .86; }
   .closet__outro { position: absolute; left: 50%; bottom: clamp(3rem, 12vh, 6rem); transform: translate(-50%, 14px); text-align: center; }
   .closet__outro.on { transform: translate(-50%, 0); }
   .closet__outro .kicker::before { display: none; }
-  .closet__dots { position: absolute; inset: 0; pointer-events: none; }
-  .hot.act.on { pointer-events: auto; cursor: pointer; }
-  button.hot { all: unset; position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; opacity: 0; transition: opacity .45s ease; cursor: pointer; }
-  button.hot.on { opacity: 1; }
-  a.hot { text-decoration: none; }
-  .hot.act:hover span, .hot.act:focus-visible span { border-color: var(--gold); color: #fff; }
-  .hot:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 4px; }
-  .closet__list { list-style: none; margin: .9rem 0 0; padding: 0; border-top: 1px solid rgb(201 166 107 / .18); }
-  .closet__list :is(button, a) { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: center; padding: .5rem 0; min-height: 44px; border-bottom: 1px solid rgb(201 166 107 / .12); }
-  .closet__list b { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-base); color: var(--sc-ink); }
-  .closet__list span { grid-column: 1; font-size: var(--sc-t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--sc-ink-soft); }
-  .closet__list i { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: var(--sc-t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
-  .closet__list :is(button, a):hover b { color: #E9D7B8; }
-  .closet__list :is(button, a):focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 2px; }
-  .hot { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; opacity: 0; transition: opacity .45s ease; will-change: transform; }
-  .hot.on { opacity: 1; }
-  .hot i { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgb(201 166 107 / .25), 0 0 18px rgb(201 166 107 / .8); flex: none; margin-left: -6px; }
-  .hot i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--gold); animation: ping 2.2s ease-out infinite; }
-  @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
-  .hot span { padding: .42rem .7rem; font-size: var(--sc-t-xs); letter-spacing: .08em; color: var(--sc-ink); background: rgb(14 10 9 / .7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--gold-soft); border-radius: 2px; white-space: nowrap; }
-  .hot.left { flex-direction: row-reverse; }
-  .hot.left i { margin-left: 0; margin-right: -6px; }
-  .closet__rail { position: absolute; right: var(--sc-gutter); bottom: clamp(2rem, 8vh, 4.5rem); list-style: none; margin: 0; padding: 0; display: flex; gap: 1.6rem; }
-  .closet__rail li { font-size: var(--sc-t-xs); letter-spacing: .18em; text-transform: uppercase; color: rgb(242 237 230 / .4); display: flex; align-items: center; justify-content: flex-end; gap: .7rem; transition: color .4s; }
-  .closet__rail li::after { content: ""; width: 1.4rem; height: 1px; background: currentColor; transition: width .4s; }
-  .closet__rail li.on { color: var(--gold); }
-  .closet__rail li.on::after { width: 2.6rem; }
+  .closet__card { position: absolute; left: var(--sc-gutter); top: 50%; width: min(25rem, calc(100% - 2 * var(--sc-gutter))); padding: 1.5rem 1.6rem; background: rgb(14 10 9 / .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--gold-soft); border-radius: 3px; box-shadow: 0 30px 80px -30px rgb(0 0 0 / .9); opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 16px)); transition: opacity .35s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility .35s; }
+  .closet__card.on { opacity: 1; visibility: visible; transform: translateY(-50%); }
+  .closet__card.right { left: auto; right: calc(var(--sc-gutter) + 3.6rem); }
+  .closet__card.swap { opacity: 0; transform: translateY(calc(-50% + 10px)); }
+  .closet__no { display: flex; justify-content: space-between; gap: 1rem; }
+  .closet__count { color: var(--sc-ink-soft); font-variant-numeric: tabular-nums; }
+  .closet__mat { margin: 0 0 .8rem; font-size: var(--sc-t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .closet__desc { margin: 0 0 1.1rem; font-size: var(--sc-t-sm); line-height: 1.65; color: var(--sc-ink); opacity: .86; }
+  .closet__go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 2px; background: var(--sc-accent); color: var(--sc-ink); text-decoration: none; font-size: var(--sc-t-sm); }
+  .closet__go:hover { filter: brightness(1.12); }
+  .closet__go:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
+  .closet__rail { position: absolute; right: var(--sc-gutter); top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .closet__rail li { width: 1.6rem; height: 2px; background: rgb(242 237 230 / .28); justify-self: end; transition: width .4s, background-color .4s; }
+  .closet__rail li.on { width: 2.8rem; background: var(--gold); }
+  .closet__rail li.gap { margin-top: .7rem; }
   @media (max-width: 860px) {
-    .closet__card--right { left: var(--sc-gutter); right: auto; top: auto; transform: translateY(14px); }
-    .closet__card--right.on { transform: none; }
-    .closet__card { bottom: 1.2rem; padding: 1rem 1.1rem 1rem; max-height: 52svh; overflow: auto; }
-    .closet__list :is(button, a) { min-height: 40px; padding: .35rem 0; }
+    .closet__card { top: auto; bottom: 1rem; padding: 1rem 1.1rem 1.1rem; transform: translateY(16px); }
+    .closet__card.on { transform: none; }
+    .closet__card.swap { transform: translateY(10px); }
     .closet__t { font-size: var(--sc-t-xl); }
-    .closet__rail { bottom: auto; top: 5.2rem; gap: .9rem; }
-    .closet__rail li::after { display: none; }
-    .hot span { display: none; }
+    .closet__desc { margin-bottom: .8rem; }
+    .closet__rail { top: 5.4rem; transform: none; display: flex; gap: .35rem; }
+    .closet__rail li { width: .9rem; }
+    .closet__rail li.on { width: 1.8rem; }
+    .closet__rail li.gap { margin: 0 0 0 .5rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .hot i::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -413,45 +398,22 @@
     <div class="closet__pin">
       <canvas class="closet__cv" aria-hidden="true"></canvas>
       <div class="closet__shade" aria-hidden="true"></div>
-      <div class="closet__intro" data-win="0 0.1">
+      <div class="closet__intro" data-win="0 0.035">
         <p class="kicker">The closet · As it hangs</p>
         <h2 class="sc-display closet__h" id="closet-h">Walk into <em>the closet.</em></h2>
       </div>
-      <div class="closet__dots" aria-hidden="true"></div>
-      <article class="closet__card closet__card--right" data-win="0.17 0.35">
-        <p class="closet__no">I · The evening rail</p>
-        <h3 class="closet__t">Six looks, <em>waiting.</em></h3>
-        <ul class="closet__list">
-          <li><button type="button" data-try="anaya 0"><b>Velvet column</b><span>Oxblood silk velvet</span><i>Try on</i></button></li>
-          <li><button type="button" data-try="anaya 1"><b>Ivory tuxedo</b><span>Satin, peak lapels</span><i>Try on</i></button></li>
-          <li><button type="button" data-try="anaya 2"><b>Liquid silver</b><span>Bias-cut sequin slip</span><i>Try on</i></button></li>
-          <li><button type="button" data-try="meera 3"><b>Emerald one-shoulder</b><span>Draped silk</span><i>Try on</i></button></li>
-          <li><button type="button" data-try="isha 1"><b>Bronze sunray</b><span>Pleated lamé</span><i>Try on</i></button></li>
-          <li><button type="button" data-try="isha 3"><b>Plum wrap</b><span>Silk velvet</span><i>Try on</i></button></li>
-        </ul>
+      <article class="closet__card" aria-live="polite">
+        <p class="closet__no"><span class="closet__grp"></span><span class="closet__count"></span></p>
+        <h3 class="closet__t"></h3>
+        <p class="closet__mat"></p>
+        <p class="closet__desc"></p>
+        <a class="closet__go" href="#"></a>
       </article>
-      <article class="closet__card" data-win="0.45 0.63">
-        <p class="closet__no">II · The island</p>
-        <h3 class="closet__t">Soirée, <em>and the gold.</em></h3>
-        <p>The Soirée clutch rests on the jewel case: black duchess satin gathered into a gold frame set with crystals. Beneath the glass, sculpted earrings, signet rings and a hand-knotted pearl rope.</p>
-        <ul class="closet__list">
-          <li><a href="mailto:atelier@vespera.example?subject=Soiree%20clutch%20enquiry"><b>Soirée</b><span>Frame clutch · Satin</span><i>Price on request</i></a></li>
-        </ul>
-      </article>
-      <article class="closet__card" data-win="0.73 0.91">
-        <p class="closet__no">III · The bag wall</p>
-        <h3 class="closet__t">One bag <em>to a shelf.</em></h3>
-        <ul class="closet__list">
-          <li><a href="mailto:atelier@vespera.example?subject=Nocturne%20bag%20enquiry"><b>Nocturne</b><span>Top-handle · Oxblood box-calf</span><i>Price on request</i></a></li>
-          <li><a href="mailto:atelier@vespera.example?subject=Atelier%20tote%20enquiry"><b>Atelier</b><span>Tote · Ivory grained leather</span><i>Price on request</i></a></li>
-          <li><a href="mailto:atelier@vespera.example?subject=Crescent%20bag%20enquiry"><b>Crescent</b><span>Shoulder bag · Chocolate suede</span><i>Price on request</i></a></li>
-        </ul>
-      </article>
-      <div class="closet__outro" data-win="0.95 1.01">
+      <div class="closet__outro" data-win="0.975 1.01">
         <p class="kicker">By appointment</p>
         <a class="cta" href="#fitting">See it in person</a>
       </div>
-      <ol class="closet__rail" aria-hidden="true"><li>Gowns</li><li>Island</li><li>Bags</li></ol>
+      <ol class="closet__rail" aria-hidden="true"></ol>
     </div>
   </section>
 
@@ -806,102 +768,130 @@ Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).t
 
 
 /* ── the closet: one wide photograph and three close-ups shot from inside it.
-   The camera walks in; as it reaches a stop the sharp close-up fades in over
-   the same pixels, so the zoom never goes soft. ── */
+   Scrolling walks the camera to each piece in turn; near a piece the sharp
+   close-up fades in over the same pixels, and the card swaps to that piece. ── */
 (() => {
   const sec = document.getElementById('closet'), cv = sec.querySelector('.closet__cv'), g = cv.getContext('2d', { alpha: false });
-  const CW = 2720, CH = 1530;
-  const SFX = MOB ? '-m' : '';
-  const STOPS = [
-    { k: 'gowns', x: 0, y: 424, z: 1.75, fx: 0.32, hot: [
-      [0.16, 0.55, 'Velvet column', 0, 'anaya 0'], [0.29, 0.26, 'Ivory tuxedo', 0, 'anaya 1'], [0.39, 0.76, 'Liquid silver', 0, 'anaya 2'],
-      [0.44, 0.42, 'Emerald one-shoulder', 0, 'meera 3'], [0.50, 0.62, 'Bronze sunray', 0, 'isha 1'], [0.555, 0.52, 'Plum wrap', 1, 'isha 3']] },
-    { k: 'island', x: 926, y: 804, z: 3, fx: 0.56, fd: 0.4, hot: [
-      [0.58, 0.33, 'Soirée clutch', 0, 'mail Soiree%20clutch'], [0.40, 0.69, 'Sculpted drop earrings', 1], [0.60, 0.69, 'Hand-knotted pearl rope']] },
-    { k: 'bags', x: 1813, y: 430, z: 3, fx: 0.5, fd: 0.36, hot: [
-      [0.29, 0.45, 'Nocturne', 0, 'mail Nocturne%20bag'], [0.52, 0.44, 'Atelier', 0, 'mail Atelier%20tote'], [0.74, 0.62, 'Crescent', 1, 'mail Crescent%20bag']] },
-  ];
-  STOPS.forEach(s => { s.w = CW / s.z; s.h = CH / s.z; });
-  const C = { x: CW / 2, y: CH * 0.52 }, MID = { x: CW / 2, y: CH * 0.56 };
-  // on a tall screen only a slice of each stop fits, so aim at what matters in it
-  let PORT = innerWidth < innerHeight;
-  const c = i => ({ x: STOPS[i].x + STOPS[i].w * (PORT ? STOPS[i].fx : (STOPS[i].fd ?? 0.5)), y: STOPS[i].y + STOPS[i].h / 2 });
-  // [progress, centre, zoom]: hold, walk in, hold, step back, walk in...
-  let KEYS;
-  const keys = () => KEYS = [[0, C, 1], [0.08, C, 1], [0.2, c(0), STOPS[0].z], [0.33, c(0), STOPS[0].z], [0.41, MID, 1.55], [0.48, c(1), STOPS[1].z], [0.61, c(1), STOPS[1].z], [0.69, MID, 1.55], [0.76, c(2), STOPS[2].z], [0.89, c(2), STOPS[2].z], [1, C, 1]];
-  keys();
+  const CW = 2720, CH = 1530, SFX = MOB ? '-m' : '';
+  // the close-ups, each a crop of the wide shot at its own scale
+  const GROUPS = [{ k: 'gowns', x: 0, y: 424, w: 1554, h: 874 }, { k: 'island', x: 926, y: 804, w: 907, h: 510 }, { k: 'bags', x: 1813, y: 430, w: 907, h: 510 }];
+  const TRY = 'try', ASK = 'ask';
+  // every piece: where it hangs in the wide shot, how close to come, and its card
+  const ITEMS = [
+    [0, 250, 950, 1.35, 'The evening rail', 'Velvet column', 'Oxblood silk velvet', 'A floor-length column with a square neck and long fitted sleeves, cut on the bias so the velvet falls without a seam at the hip.', TRY, 'anaya 0'],
+    [0, 440, 915, 1.5, 'The evening rail', 'Ivory tuxedo', 'Satin · Black peak lapels', 'A single-button jacket worn over bare skin, with wide trousers that skim the floor.', TRY, 'anaya 1'],
+    [0, 600, 910, 1.8, 'The evening rail', 'Liquid silver', 'Bias-cut sequin slip', 'Four thousand sequins sewn by hand onto silk, hung from the finest straps.', TRY, 'anaya 2'],
+    [0, 680, 880, 1.95, 'The evening rail', 'Emerald one-shoulder', 'Draped silk', 'One shoulder, a draped bodice and a column skirt in deep emerald silk.', TRY, 'meera 3'],
+    [0, 780, 850, 2.15, 'The evening rail', 'Bronze sunray', 'Pleated lamé · Halter neck', 'Fine sunray pleats fall from the waist and catch every light in the room.', TRY, 'isha 1'],
+    [0, 860, 835, 2.4, 'The evening rail', 'Plum wrap', 'Silk velvet', 'A long-sleeved wrap in deep plum velvet, with a slit that opens as she walks.', TRY, 'isha 3'],
+    [1, 1454, 975, 5, 'The island', 'Soirée', 'Frame clutch · Duchess satin', 'Black satin gathered into a gold frame set with crystals. It holds the essentials and nothing more.', ASK, 'Soiree clutch'],
+    [1, 1380, 1112, 3.6, 'The island', 'The jewel case', '18k gold · Pearls', 'Sculpted drop earrings, signet rings and a hand-knotted pearl rope from a goldsmith two streets away.', ASK, 'Jewel case'],
+    [2, 2072, 690, 5.2, 'The bag wall', 'Nocturne', 'Top-handle · Oxblood box-calf', 'Structured, with a sculpted gold clasp, cut from a single hide.', ASK, 'Nocturne bag'],
+    [2, 2320, 680, 4.4, 'The bag wall', 'Atelier', 'Tote · Ivory grained leather', 'Soft-structured, with tonal stitching and slim gold hardware. From the cutting table to the car.', ASK, 'Atelier tote'],
+    [2, 2482, 688, 4.6, 'The bag wall', 'Crescent', 'Shoulder bag · Chocolate suede', 'A half-moon of suede on a fine gold chain, worn close to the body.', ASK, 'Crescent bag'],
+  ].map(([gi, x, y, z, grp, name, mat, desc, kind, arg]) => ({ gi, x, y, z, grp, name, mat, desc, kind, arg }));
+  const N = ITEMS.length, C = { x: CW / 2, y: CH * 0.52, z: 1 };
+  // the timeline: overview, then for each piece a move and a hold; a step back between rooms
+  const P0 = 0.04, P1 = 0.965, SEG = (P1 - P0) / N, MOVE = 0.42;
+  const KEYS = [[0, C], [P0, C]];
+  ITEMS.forEach((it, i) => {
+    const a = P0 + i * SEG, prev = ITEMS[i - 1];
+    if (prev && prev.gi !== it.gi) KEYS.push([a + SEG * MOVE * 0.5, { x: (prev.x + it.x) / 2, y: (prev.y + it.y) / 2 + 60, z: 1.35 }]);
+    it.hold = [a + SEG * MOVE, a + SEG];
+    KEYS.push([it.hold[0], it], [it.hold[1], it]);
+  });
+  KEYS.push([1, C]);
   let wide = null; const det = [];
   function soft(im) {             // a feathered edge so the close-up melts into the wide shot
     const w = im.naturalWidth, h = im.naturalHeight, k = document.createElement('canvas'); k.width = w; k.height = h;
     const x = k.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'destination-in';
-    for (const [a, b, L] of [[[0, 0], [w, 0], w], [[0, 0], [0, h], h]]) {
-      const gr = x.createLinearGradient(a[0], a[1], b[0], b[1]), f = 0.06;
+    for (const [a, b] of [[[0, 0], [w, 0]], [[0, 0], [0, h]]]) {
+      const gr = x.createLinearGradient(a[0], a[1], b[0], b[1]), f = 0.05;
       gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(f, '#000'); gr.addColorStop(1 - f, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = gr; x.fillRect(0, 0, w, h);
     }
     return k;
   }
-  // loads after the boot screen, with the other pictures below the flight
   window.closetLoad = () => {
     loadImg(`assets/closet/closet${SFX}.webp`).then(im => { wide = im; dirty = true; });
-    STOPS.forEach((s, i) => loadImg(`assets/closet/${s.k}${SFX}.webp`).then(im => { if (im) det[i] = soft(im); dirty = true; }));
+    GROUPS.forEach((G, i) => loadImg(`assets/closet/${G.k}${SFX}.webp`).then(im => { if (im) det[i] = soft(im); dirty = true; }));
   };
-  const dotsEl = sec.querySelector('.closet__dots');
-  const hots = STOPS.map(s => s.hot.map(([u, v, t, left, act]) => {
-    const e = document.createElement(act ? (act.startsWith('mail') ? 'a' : 'button') : 'div');
-    e.className = 'hot' + (left ? ' left' : '') + (act ? ' act' : '');
-    e.innerHTML = `<i></i><span>${t}${act ? (act.startsWith('mail') ? ' · Enquire' : ' · Try on') : ''}</span>`;
-    if (act?.startsWith('mail')) e.href = `mailto:atelier@vespera.example?subject=${act.slice(5)}%20enquiry`;
-    else if (act) { e.type = 'button'; e.dataset.try = act; }
-    if (act) e.setAttribute('aria-label', t + (act.startsWith('mail') ? ', enquire' : ', try it on'));
-    dotsEl.append(e); return { e, u, v, left };
-  }));
-  // try on: from the rail straight to that look in the showcase
+  // the card and the rail
+  const card = sec.querySelector('.closet__card'), q = sel => card.querySelector(sel);
+  const rail = sec.querySelector('.closet__rail');
+  ITEMS.forEach((it, i) => { const li = document.createElement('li'); if (i && ITEMS[i - 1].gi !== it.gi) li.className = 'gap'; rail.append(li); });
+  const ticks = [...rail.children];
+  let shown = -1, swapT = 0;
+  function fill(i) {
+    const it = ITEMS[i];
+    q('.closet__grp').textContent = it.grp; q('.closet__count').textContent = `${String(i + 1).padStart(2, '0')} / ${N}`;
+    q('.closet__t').textContent = it.name; q('.closet__mat').textContent = it.mat; q('.closet__desc').textContent = it.desc;
+    const go = q('.closet__go');
+    if (it.kind === TRY) { go.textContent = 'Try it on'; go.href = '#showcase'; go.dataset.try = it.arg; }
+    else { go.textContent = 'Price on request · Enquire'; go.href = `mailto:atelier@vespera.example?subject=${encodeURIComponent(it.arg + ' enquiry')}`; delete go.dataset.try; }
+  }
+  function setCard(i) {
+    if (i === shown) return;
+    const was = shown; shown = i; clearTimeout(swapT);
+    ticks.forEach((t, k) => t.classList.toggle('on', k === i));
+    if (i < 0) { card.classList.remove('on', 'swap'); return; }
+    if (was < 0 || reduce) { fill(i); card.classList.remove('swap'); card.classList.add('on'); return; }
+    card.classList.add('swap'); swapT = setTimeout(() => { fill(i); card.classList.remove('swap'); }, 220);
+  }
   sec.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-try]'); if (!b) return;
+    const b = ev.target.closest('[data-try]'); if (!b) return; ev.preventDefault();
     const [m, i] = b.dataset.try.split(' ');
     document.getElementById('showcase').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     setTimeout(() => show(m, +i), reduce ? 0 : 700);
   });
   const wins = [...sec.querySelectorAll('[data-win]')].map(e => ({ e, w: e.dataset.win.split(' ').map(Number) }));
-  const rail = [...sec.querySelectorAll('.closet__rail li')];
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   function target(p) {
     let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1][0]) i++;
-    const [p0, a, z0] = KEYS[i], [p1, b, z1] = KEYS[i + 1], t = ease(Math.min(1, Math.max(0, (p - p0) / (p1 - p0))));
-    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: Math.exp(Math.log(z0) + (Math.log(z1) - Math.log(z0)) * t) };
+    const [p0, a] = KEYS[i], [p1, b] = KEYS[i + 1], t = ease(Math.min(1, Math.max(0, (p - p0) / (p1 - p0 || 1))));
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: Math.exp(Math.log(a.z) + (Math.log(b.z) - Math.log(a.z)) * t) };
   }
-  let cam = null, dirty = true, vw = 0, vh = 0, k = 1, live = false;
-  function size() { const r = Math.min(devicePixelRatio || 1, 2); vw = cv.clientWidth; vh = cv.clientHeight; cv.width = Math.round(vw * r); cv.height = Math.round(vh * r); k = cv.width / vw; PORT = vw < vh; keys(); dirty = true; }
+  let cam = null, dirty = true, vw = 0, vh = 0, k = 1, live = false, PORT = false;
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); vw = cv.clientWidth; vh = cv.clientHeight; cv.width = Math.round(vw * r); cv.height = Math.round(vh * r); k = cv.width / vw; PORT = vw < vh * 0.9; dirty = true; }
   function frame() {
     if (!live) return;
     requestAnimationFrame(frame);
     const r = sec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    // which piece is in front of the camera
+    let act = -1, hold = 0;
+    ITEMS.forEach((it, i) => { const pad = SEG * 0.25; if (p >= it.hold[0] - pad && p < it.hold[1] + (i === N - 1 ? 0.01 : pad * 0.4)) { act = i; hold = Math.min(1, (p - (it.hold[0] - pad)) / pad); } });
+    setCard(act);
+    wins.forEach(o => o.e.classList.toggle('on', p >= o.w[0] && p < o.w[1]));
     const T = target(p);
     if (!cam || reduce) cam = { ...T };
-    else { const d = Math.abs(T.x - cam.x) + Math.abs(T.y - cam.y) + Math.abs(T.z - cam.z) * 400; if (d < 0.3 && !dirty) return; cam.x += (T.x - cam.x) * 0.16; cam.y += (T.y - cam.y) * 0.16; cam.z += (T.z - cam.z) * 0.16; }
+    else { const d = Math.abs(T.x - cam.x) + Math.abs(T.y - cam.y) + Math.abs(T.z - cam.z) * 400; if (d < 0.3 && !dirty) return; cam.x += (T.x - cam.x) * 0.15; cam.y += (T.y - cam.y) * 0.15; cam.z += (T.z - cam.z) * 0.15; }
     dirty = false;
-    // the view rectangle, covering the screen, kept inside the photograph
+    // the view: on a wide screen the piece sits right of centre, clear of the card;
+    // on a phone it sits in the upper part, clear of the card below
     const A = vw / vh; let w, h;
     if (A < CW / CH) { h = CH / cam.z; w = h * A; } else { w = CW / cam.z; h = w / A; }
-    const sx = Math.min(CW - w, Math.max(0, cam.x - w / 2)), sy = Math.min(CH - h, Math.max(0, cam.y - h / 2)), sc = vw / w;
-    if (wide) { const q = wide.naturalWidth / CW; g.globalAlpha = 1; g.drawImage(wide, sx * q, sy * q, w * q, h * q, 0, 0, cv.width, cv.height); }
-    STOPS.forEach((s, i) => {
-      const { x: cx, y: cy } = c(i), dist = Math.hypot(cam.x - cx, cam.y - cy);
-      const t = (cam.z - 1) / (s.z - 1);
-      const a = Math.min(1, Math.max(0, (t - 0.5) / 0.4)) * Math.min(1, Math.max(0, 1 - dist / (s.w * 0.55)));
-      const X = (s.x - sx) * sc, Y = (s.y - sy) * sc, W = s.w * sc, H = s.h * sc;
-      if (a > 0.01 && det[i]) { g.globalAlpha = a; g.drawImage(det[i], X * k, Y * k, W * k, H * k); g.globalAlpha = 1; }
-      const show = a > 0.9;
-      hots[i].forEach(o => {
-        const px = X + o.u * W, py = Y + o.v * H, inside = px > 12 && px < vw - 12 && py > 70 && py < vh - 12;
-        o.e.style.transform = `translate(${px}px, ${py}px) translate(${o.left ? '-100%' : '0'}, -50%)`;
-        o.e.classList.toggle('on', show && inside);
-      });
+    const zoomed = Math.min(1, Math.max(0, (cam.z - 1.08) / 0.25));
+    // the rail hugs the left wall, so its card goes right and the piece sits left
+    const side = act >= 0 && ITEMS[act].gi === 0 ? -1 : 1;
+    card.classList.toggle('right', !PORT && side < 0);
+    const fx = 0.5 + (PORT ? 0 : 0.13 * zoomed * side), fy = 0.5 - (PORT ? 0.14 * zoomed : 0);
+    const sx = Math.min(CW - w, Math.max(0, cam.x - w * fx)), sy = Math.min(CH - h, Math.max(0, cam.y - h * fy)), sc = vw / w;
+    if (wide) { const qq = wide.naturalWidth / CW; g.globalAlpha = 1; g.drawImage(wide, sx * qq, sy * qq, w * qq, h * qq, 0, 0, cv.width, cv.height); }
+    GROUPS.forEach((G, i) => {
+      if (!det[i]) return;
+      // the close-up shows while the camera is zoomed in and looking into it
+      const ox = Math.max(G.x - cam.x, 0, cam.x - (G.x + G.w)), oy = Math.max(G.y - cam.y, 0, cam.y - (G.y + G.h));
+      const a = Math.min(1, Math.max(0, (cam.z - 1.15) / 0.2)) * Math.min(1, Math.max(0, 1 - Math.hypot(ox, oy) / (G.w * 0.15)));
+      if (a < 0.01) return;
+      g.globalAlpha = a; g.drawImage(det[i], (G.x - sx) * sc * k, (G.y - sy) * sc * k, G.w * sc * k, G.h * sc * k); g.globalAlpha = 1;
     });
-    wins.forEach(o => o.e.classList.toggle('on', p >= o.w[0] && p < o.w[1]));
-    const RS = [[0.14, 0.38], [0.42, 0.66], [0.70, 0.94]];
-    rail.forEach((li, i) => li.classList.toggle('on', p >= RS[i][0] && p < RS[i][1]));
+    // a soft spotlight on the piece in front of the camera
+    if (act >= 0 && hold > 0) {
+      const it = ITEMS[act], X = (it.x - sx) * sc * k, Y = (it.y - sy) * sc * k, R = Math.max(cv.width, cv.height) * 0.5;
+      const gr = g.createRadialGradient(X, Y, R * 0.28, X, Y, R * 1.15);
+      gr.addColorStop(0, 'rgba(8,6,5,0)'); gr.addColorStop(1, `rgba(8,6,5,${0.62 * hold})`);
+      g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
+    }
   }
   size(); addEventListener('resize', size);
   new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) { dirty = true; requestAnimationFrame(frame); } }, { rootMargin: '20% 0px' }).observe(sec);
