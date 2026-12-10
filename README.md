@@ -14,6 +14,7 @@ How it was made: [I built a website you walk into](https://adithyabandara.medium
 - **Showcase**: three models (Anaya, Meera, Isha), four looks each. Pick a look and
   the outfit changes in place with a top-to-bottom wipe; every look is an edit of
   the same photograph, so the pose and the set line up.
+- **Bags**: four designer bags (Nocturne, Soirée, Atelier, Crescent) on marble and velvet.
 - **About**: the atelier story, with the head cutter and the hand-finished hem.
 - **Fitting**: book a private fitting.
 
