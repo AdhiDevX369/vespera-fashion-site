@@ -117,7 +117,34 @@
   .jump a:focus-visible, .show button:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
   .cta--ghost { background: transparent; box-shadow: inset 0 0 0 1px rgb(242 237 230 / .55); }
   .cta--ghost:hover { background: rgb(242 237 230 / .08); }
-  .after { position: relative; z-index: 250; background: var(--sc-canvas); }
+  .after {
+    --gold: #C9A66B; --gold-soft: rgb(201 166 107 / .28);
+    position: relative; z-index: 250; isolation: isolate;
+    background:
+      radial-gradient(60rem 40rem at 18% 8%, rgb(122 22 38 / .30), transparent 70%),
+      radial-gradient(50rem 36rem at 92% 30%, rgb(176 120 60 / .10), transparent 70%),
+      radial-gradient(70rem 50rem at 10% 62%, rgb(90 18 30 / .22), transparent 70%),
+      radial-gradient(60rem 40rem at 85% 92%, rgb(122 22 38 / .20), transparent 70%),
+      linear-gradient(180deg, #0B0A09 0%, #120D0C 35%, #0E0A0A 70%, #0B0A09 100%);
+  }
+  /* film grain and a soft vignette over the whole run of sections */
+  .after::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .after > section { position: relative; }
+  .after > section + section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(72rem, 86vw); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--gold-soft), transparent); }
+  .after .kicker { color: var(--gold); }
+  .after .kicker::before { content: ""; display: inline-block; width: 2.2rem; height: 1px; background: var(--gold); vertical-align: middle; margin-right: .9rem; opacity: .8; }
+  .after .sc-display em { color: #E9D7B8; }
+  .show__fig { box-shadow: 0 40px 120px -30px rgb(0 0 0 / .9), 0 0 0 1px var(--gold-soft); }
+  .show__fig::before { content: ""; position: absolute; inset: 10px; z-index: 4; border: 1px solid rgb(201 166 107 / .22); pointer-events: none; }
+  .show__looks, .show__looks button { border-color: rgb(201 166 107 / .16) !important; }
+  .show__looks button[aria-pressed="true"] .t::after { background: var(--gold); }
+  .show__models button[aria-pressed="true"] { background: linear-gradient(180deg, #F4E9D6, #D9C29A); }
+  .about__pics img { box-shadow: 0 30px 80px -30px rgb(0 0 0 / .9), 0 0 0 1px var(--gold-soft); }
+  .about__facts dt { background: linear-gradient(180deg, #F2EDE6 30%, #C9A66B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fit { border-top: 0; }
   .after::before { content: ""; position: absolute; inset: -40vh 0 100% 0; background: linear-gradient(180deg, transparent, var(--sc-canvas)); pointer-events: none; }
   .kicker { font-size: var(--sc-t-xs); letter-spacing: .22em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 0 0 1rem; }
 
@@ -144,7 +171,7 @@
   .show__looks button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 52px; padding: .6rem 0; display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .6rem; border-bottom: 1px solid rgb(242 237 230 / .12); color: var(--sc-ink-soft); transition: color .2s; }
   .show__looks button:hover, .show__looks button[aria-pressed="true"] { color: var(--sc-ink); }
   .show__looks .n { font-family: var(--sc-font-display); font-style: italic; font-size: var(--sc-t-lg); }
-  .show__looks .t { font-family: var(--sc-font-display); font-size: var(--sc-t-lg); }
+  .show__looks .t { font-family: var(--sc-font-display); font-size: var(--sc-t-lg); white-space: nowrap; }
   .show__looks .f { font-size: var(--sc-t-xs); letter-spacing: .1em; text-transform: uppercase; text-align: right; }
   .show__looks .sw { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-left: .5rem; vertical-align: middle; background: var(--c); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); }
   .show__looks button[aria-pressed="true"] .t::after { content: ""; display: inline-block; width: 1.6rem; height: 1px; background: var(--sc-accent); margin-left: .7rem; vertical-align: middle; }
