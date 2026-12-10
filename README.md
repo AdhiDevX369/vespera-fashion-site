@@ -26,8 +26,8 @@ Double-click `index.html`, or serve the folder:
 ## What is here
 
 - `index.html`, `scrollcraft.css`, `scrollcraft.js`: the page and the scroll-craft engine
-- `assets/l1.jpg` to `l5.jpg`: the five scenes the page uses
-- `assets/looks/`: twelve showcase looks (`-m` = phone size), `assets/about-*.jpg`
+- `assets/l1.webp` to `l5.webp` (`-m` = phone set): the five scenes the page uses
+- `assets/looks/`: twelve showcase looks (`-m` = phone size), `assets/about-*.webp`
 - `src/`: the original PNGs from Nano Banana 3 (via OpenRouter)
 - `tools/`: image generation (`or-image.mjs`, needs `OPENROUTER_API_KEY`), alignment, and the smoothness check
 - `BRIEF.md`: the creative brief

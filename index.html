@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -121,9 +121,9 @@
   .after::before { content: ""; position: absolute; inset: -40vh 0 100% 0; background: linear-gradient(180deg, transparent, var(--sc-canvas)); pointer-events: none; }
   .kicker { font-size: var(--sc-t-xs); letter-spacing: .22em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 0 0 1rem; }
 
-  .show { padding: clamp(5rem, 12vh, 9rem) var(--sc-gutter) clamp(3rem, 8vh, 6rem); }
-  .show__stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; max-width: 1240px; margin: 0 auto; }
-  .show__fig { position: relative; margin: 0; aspect-ratio: 3 / 4; max-height: 86vh; width: 100%; justify-self: center; overflow: hidden; background: #161310; border-radius: 2px; }
+  .show { min-height: 100svh; box-sizing: border-box; display: grid; align-items: center; padding: 6.5rem var(--sc-gutter) 2.5rem; }
+  .show__stage { display: grid; grid-template-columns: auto minmax(19rem, 27rem); justify-content: center; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; width: 100%; max-width: 1240px; margin: 0 auto; }
+  .show__fig { position: relative; margin: 0; height: min(calc(100svh - 9rem), 60rem); width: auto; aspect-ratio: 3 / 4; justify-self: center; overflow: hidden; background: #161310; border-radius: 2px; }
   .show__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
   .show__img.is-on { opacity: 1; z-index: 1; }
   .show__img.is-in { z-index: 2; opacity: 1; clip-path: inset(0 0 100% 0); }
@@ -135,13 +135,13 @@
   @keyframes sweep { 0% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--h) * 1px)); } }
   .show__cap { position: absolute; z-index: 4; left: 1rem; bottom: .9rem; font-size: var(--sc-t-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink); text-shadow: 0 1px 10px rgb(0 0 0 / .8); }
   .show__who { color: var(--sc-ink-soft); }
-  .show__h { font-size: clamp(2.2rem, 1rem + 2.6vw, 3.6rem); line-height: 1; margin: 0 0 1.6rem; }
+  .show__h { font-size: clamp(2rem, 1rem + 2.2vw, 3.2rem); line-height: 1; margin: 0 0 1.4rem; }
   .show__models { display: flex; gap: .4rem; margin-bottom: 1.4rem; }
   .show__models button { all: unset; cursor: pointer; min-height: 44px; padding: 0 1rem; display: inline-flex; align-items: center; border-radius: 999px; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); box-shadow: inset 0 0 0 1px rgb(242 237 230 / .2); transition: color .2s, box-shadow .2s, background-color .2s; }
   .show__models button:hover { color: var(--sc-ink); }
   .show__models button[aria-pressed="true"] { color: var(--sc-canvas); background: var(--sc-ink); box-shadow: none; }
   .show__looks { list-style: none; margin: 0 0 1.4rem; padding: 0; border-top: 1px solid rgb(242 237 230 / .12); }
-  .show__looks button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 56px; padding: .8rem 0; display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .6rem; border-bottom: 1px solid rgb(242 237 230 / .12); color: var(--sc-ink-soft); transition: color .2s; }
+  .show__looks button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 52px; padding: .6rem 0; display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .6rem; border-bottom: 1px solid rgb(242 237 230 / .12); color: var(--sc-ink-soft); transition: color .2s; }
   .show__looks button:hover, .show__looks button[aria-pressed="true"] { color: var(--sc-ink); }
   .show__looks .n { font-family: var(--sc-font-display); font-style: italic; font-size: var(--sc-t-lg); }
   .show__looks .t { font-family: var(--sc-font-display); font-size: var(--sc-t-lg); }
@@ -195,9 +195,25 @@
     .show__sweep.go { animation: none; }
     .reveal { opacity: 1; transform: none; }
   }
+
+  /* boot: load prior */
+  html.is-loading, html.is-loading body { overflow: hidden; }
+  .boot { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1.4rem; background: var(--sc-canvas); transition: opacity .8s ease, visibility .8s; }
+  .boot.is-done { opacity: 0; visibility: hidden; }
+  .boot__mark { font-family: var(--sc-font-display); font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); letter-spacing: .5em; margin-right: -.5em; color: var(--sc-ink); }
+  .boot__bar { width: min(14rem, 60vw); height: 1px; background: rgb(242 237 230 / .14); overflow: hidden; }
+  .boot__bar i { display: block; height: 100%; background: var(--sc-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s ease; }
+  .boot__pct { font-size: var(--sc-t-xs); letter-spacing: .18em; text-transform: uppercase; color: var(--sc-ink-soft); font-variant-numeric: tabular-nums; }
+  .show__fig.is-wait::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 5; background: linear-gradient(90deg, transparent, var(--sc-accent), transparent); animation: wait 1s linear infinite; }
+  @keyframes wait { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 </style>
 </head>
 <body>
+<div class="boot" role="status" aria-live="polite">
+  <span class="boot__mark">VESPERA</span>
+  <span class="boot__bar"><i></i></span>
+  <span class="boot__pct">Preparing the collection · <b>0</b>%</span>
+</div>
 
 <header class="bar">
   <a class="mark" href="#top" aria-label="VESPERA, back to the street">VESPERA</a>
@@ -286,8 +302,8 @@
   <section class="show" id="showcase" aria-labelledby="show-h">
     <div class="show__stage">
       <figure class="show__fig">
-        <img class="show__img is-on" alt="" width="1200" height="1600" decoding="async">
-        <img class="show__img" alt="" width="1200" height="1600" decoding="async">
+        <img class="show__img is-on" alt="" width="1050" height="1400" decoding="async">
+        <img class="show__img" alt="" width="1050" height="1400" decoding="async">
         <span class="show__sweep" aria-hidden="true"></span>
         <figcaption class="show__cap"><span class="show__who"></span> <span class="show__what"></span></figcaption>
       </figure>
@@ -319,8 +335,8 @@
       </dl>
     </div>
     <div class="about__pics">
-      <figure class="about__a"><img src="assets/about-cutter.jpg" alt="The head cutter, silver-haired, pinning an ivory toile on a dress form by lamplight" width="1040" height="1300" loading="lazy" decoding="async"><figcaption>The head cutter, pinning a toile</figcaption></figure>
-      <figure class="about__b"><img src="assets/about-hands.jpg" alt="Hands hand-stitching the hem of an oxblood velvet gown under a desk lamp" width="1040" height="1300" loading="lazy" decoding="async"><figcaption>Every hem finished by hand</figcaption></figure>
+      <figure class="about__a"><img src="assets/about-cutter.webp" alt="The head cutter, silver-haired, pinning an ivory toile on a dress form by lamplight" width="880" height="1100" loading="lazy" decoding="async"><figcaption>The head cutter, pinning a toile</figcaption></figure>
+      <figure class="about__b"><img src="assets/about-hands.webp" alt="Hands hand-stitching the hem of an oxblood velvet gown under a desk lamp" width="880" height="1100" loading="lazy" decoding="async"><figcaption>Every hem finished by hand</figcaption></figure>
     </div>
   </section>
 
@@ -359,26 +375,40 @@ const r = RH / IH;                                    // ~1/3: one zoom per scen
 const FX = IW / 2 + (RX + RW / 2 - IW / 2) / (1 - r); // the point the zoom flows toward
 const FY = IH / 2 + (RY + RH / 2 - IH / 2) / (1 - r);
 const MODEL = [0.27, 0.77, 0.21, 0.76, 0.5];          // where each look stands, as a fraction of width
-const SRC = ['assets/l1.jpg', 'assets/l2.jpg', 'assets/l3.jpg', 'assets/l4.jpg', 'assets/l5.jpg'];
+const MOB = matchMedia('(max-width: 900px)').matches || innerWidth * Math.min(devicePixelRatio || 1, 2) <= 1600;
+const SRC = [1, 2, 3, 4, 5].map(n => `assets/l${n}${MOB ? '-m' : ''}.webp`);
 const art = SRC.map(() => null);          // decoded scenes; inner ones carry a soft edge
 function feather(im) {
   // the inner scene melts into the frame around it instead of sitting on it
-  const c = document.createElement('canvas'); c.width = IW; c.height = IH;
-  const g = c.getContext('2d'); g.drawImage(im, 0, 0, IW, IH);
+  const W = im.naturalWidth, H = im.naturalHeight;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0, W, H);
   g.globalCompositeOperation = 'destination-in';
   const fx = IW * 0.011, fy = IH * 0.019;
-  let gr = g.createLinearGradient(0, 0, IW, 0);
+  let gr = g.createLinearGradient(0, 0, W, 0);
   gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(fx / IW, '#000'); gr.addColorStop(1 - fx / IW, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, IW, IH);
-  gr = g.createLinearGradient(0, 0, 0, IH);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  gr = g.createLinearGradient(0, 0, 0, H);
   gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(fy / IH, '#000'); gr.addColorStop(1 - fy / IH, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, IW, IH);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
   return c;
 }
-SRC.forEach((src, i) => {
-  const im = new Image(); im.decoding = 'async'; im.src = src;
-  im.decode().then(() => { art[i] = i === 0 ? im : feather(im); lastD = -1; }).catch(() => {});
-});
+/* load prior: nothing is shown until every scene of the flight and the first
+   look of each model are decoded; the boot screen counts them in. */
+const boot = { done: 0, total: 0, bar: null, pct: null };
+function counted(p) {
+  boot.total++;
+  return p.finally(() => {
+    boot.done++;
+    const v = Math.round(100 * boot.done / boot.total);
+    boot.bar ??= document.querySelector('.boot__bar i'); boot.pct ??= document.querySelector('.boot__pct b');
+    boot.bar.style.transform = `scaleX(${v / 100})`; boot.pct.textContent = v;
+  });
+}
+function loadImg(src) {
+  return new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = () => im.decode().then(() => res(im), () => res(im)); im.onerror = () => res(null); im.src = src; });
+}
+const flightReady = Promise.all(SRC.map((src, i) => counted(loadImg(src).then(im => { if (im) art[i] = i === 0 ? im : feather(im); lastD = -1; }))));
 const stage = document.querySelector('.flight'), ctx = stage.getContext('2d', { alpha: false });
 function fit() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -443,13 +473,13 @@ function view(k, t, still) {
 /* draw scene i so that its pixel (0,0) lands at (tx,ty) in CSS px, at scale sc */
 function put(i, tx, ty, sc, op = 1) {
   const im = art[i]; if (!im) return;
-  const k = stage.width / VW;
+  const k = stage.width / VW, q = (im.naturalWidth || im.width) / IW;   // the phone set is smaller
   // crop to what is on screen, so a scene blown up 3x still draws only its visible part
   const sx = Math.max(0, -tx / sc), sy = Math.max(0, -ty / sc);
   const ex = Math.min(IW, (VW - tx) / sc), ey = Math.min(IH, (VH - ty) / sc);
   if (ex <= sx || ey <= sy) return;
   ctx.globalAlpha = op;
-  ctx.drawImage(im, sx, sy, ex - sx, ey - sy, (tx + sx * sc) * k, (ty + sy * sc) * k, (ex - sx) * sc * k, (ey - sy) * sc * k);
+  ctx.drawImage(im, sx * q, sy * q, (ex - sx) * q, (ey - sy) * q, (tx + sx * sc) * k, (ty + sy * sc) * k, (ex - sx) * sc * k, (ey - sy) * sc * k);
   ctx.globalAlpha = 1;
 }
 
@@ -571,7 +601,7 @@ const LOOKS = {
     ['Tuxedo dress', 'Wool, satin lapels', '#141414'], ['Plum wrap', 'Silk velvet', '#4a1838']] },
 };
 const LSFX = matchMedia('(max-width: 860px)').matches ? '-m' : '';
-const lookSrc = (m, i) => `assets/looks/${m}-${i + 1}${LSFX}.jpg`;
+const lookSrc = (m, i) => `assets/looks/${m}-${i + 1}${LSFX}.webp`;
 const fig = document.querySelector('.show__fig'), imgs = [...fig.querySelectorAll('.show__img')], sweepEl = fig.querySelector('.show__sweep');
 const who = fig.querySelector('.show__who'), whatEl = fig.querySelector('.show__what');
 const list = document.querySelector('.show__looks'), book = document.querySelector('.show__book');
@@ -579,7 +609,7 @@ const modelBtns = [...document.querySelectorAll('.show__models button')];
 let cur = { m: 'anaya', i: 0 }, busy = null;
 const cache = new Map();
 function decoded(src) {             // every look decodes before it is shown
-  if (!cache.has(src)) { const im = new Image(); im.decoding = 'async'; im.src = src; cache.set(src, im.decode().then(() => im).catch(() => im)); }
+  if (!cache.has(src)) cache.set(src, loadImg(src).then(im => im || { src }));
   return cache.get(src);
 }
 function caption() {
@@ -607,7 +637,9 @@ async function show(m, i) {
   if (m === cur.m && i === cur.i) return;
   const token = {}; busy = token;
   const sameModel = m === cur.m;
+  const wait = setTimeout(() => fig.classList.add('is-wait'), 120);
   const im = await decoded(lookSrc(m, i));
+  clearTimeout(wait); fig.classList.remove('is-wait');
   if (busy !== token) return;
   const on = imgs.find(x => x.classList.contains('is-on')), nx = imgs.find(x => x !== on);
   nx.className = 'show__img'; nx.src = im.src;
@@ -623,9 +655,20 @@ async function show(m, i) {
 }
 modelBtns.forEach(b => b.addEventListener('click', () => show(b.dataset.model, 0)));
 imgs[0].src = lookSrc('anaya', 0); drawList(); caption();
-// load prior: decode every look while the visitor is still in the flight
-const warm = () => Object.keys(LOOKS).forEach(m => LOOKS[m].looks.forEach((_, i) => decoded(lookSrc(m, i))));
-addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 1200)));
+const firstLooks = Object.keys(LOOKS).map(m => counted(decoded(lookSrc(m, 0))));
+const fontsReady = counted(Promise.all([document.fonts.load('400 1em "Bodoni Moda"'), document.fonts.load('italic 400 1em "Bodoni Moda"'), document.fonts.load('400 1em Geist')]).catch(() => {}));
+const timeout = new Promise(r => setTimeout(r, 15000));      // never hold the page hostage
+Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).then(() => {
+  lastD = -1;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.documentElement.classList.remove('is-loading');
+    document.querySelector('.boot').classList.add('is-done');
+    setTimeout(() => document.querySelector('.boot').remove(), 900);
+  }));
+  // then every other look and the About pictures, in the order a visitor meets them
+  Object.keys(LOOKS).forEach(m => LOOKS[m].looks.forEach((_, i) => decoded(lookSrc(m, i))));
+  document.querySelectorAll('.about img').forEach(im => { im.loading = 'eager'; });
+});
 
 /* about: a quiet rise as each block arrives */
 const rv = [...document.querySelectorAll('.about__text, .about__a, .about__b, .fit')];
