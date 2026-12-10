@@ -9,6 +9,14 @@ through five scenes, each one hidden inside the frame of the one before
 Built with the [frame-within-frame](https://github.com/AdhiDevX369/frame-within-frame) Claude Code skill.
 How it was made: [I built a website you walk into](https://adithyabandara.medium.com/i-built-a-website-you-walk-into-five-ai-images-one-scroll-no-video-a748a6cdccec).
 
+## After the flight
+
+- **Showcase**: three models (Anaya, Meera, Isha), four looks each. Pick a look and
+  the outfit changes in place with a top-to-bottom wipe; every look is an edit of
+  the same photograph, so the pose and the set line up.
+- **About**: the atelier story, with the head cutter and the hand-finished hem.
+- **Fitting**: book a private fitting.
+
 ## Open it
 
 Double-click `index.html`, or serve the folder:
@@ -19,6 +27,7 @@ Double-click `index.html`, or serve the folder:
 
 - `index.html`, `scrollcraft.css`, `scrollcraft.js`: the page and the scroll-craft engine
 - `assets/l1.jpg` to `l5.jpg`: the five scenes the page uses
+- `assets/looks/`: twelve showcase looks (`-m` = phone size), `assets/about-*.jpg`
 - `src/`: the original PNGs from Nano Banana 3 (via OpenRouter)
 - `tools/`: image generation (`or-image.mjs`, needs `OPENROUTER_API_KEY`), alignment, and the smoothness check
 - `BRIEF.md`: the creative brief

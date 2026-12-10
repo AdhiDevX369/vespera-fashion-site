@@ -109,6 +109,92 @@
     .veil--left, .veil--right, .veil[data-veil] { inset: auto 0 0 0; width: 100%; height: 72vh; background: linear-gradient(0deg, rgb(11 10 9 / .92) 0%, rgb(11 10 9 / .75) 45%, transparent 100%); }
   }
   @media (prefers-reduced-motion: reduce) { .rain { display: none; } }
+
+  /* ── after the flight: sections rise over the last frame like a curtain ── */
+  .jump { display: flex; gap: 1.2rem; }
+  .jump a { color: var(--sc-ink-soft); text-decoration: none; font-size: var(--sc-t-xs); letter-spacing: .14em; text-transform: uppercase; min-height: 44px; display: inline-flex; align-items: center; text-shadow: 0 1px 10px rgb(11 10 9 / .8); }
+  .jump a:hover { color: var(--sc-ink); }
+  .jump a:focus-visible, .show button:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
+  .cta--ghost { background: transparent; box-shadow: inset 0 0 0 1px rgb(242 237 230 / .55); }
+  .cta--ghost:hover { background: rgb(242 237 230 / .08); }
+  .after { position: relative; z-index: 250; background: var(--sc-canvas); }
+  .after::before { content: ""; position: absolute; inset: -40vh 0 100% 0; background: linear-gradient(180deg, transparent, var(--sc-canvas)); pointer-events: none; }
+  .kicker { font-size: var(--sc-t-xs); letter-spacing: .22em; text-transform: uppercase; color: var(--sc-ink-soft); margin: 0 0 1rem; }
+
+  .show { padding: clamp(5rem, 12vh, 9rem) var(--sc-gutter) clamp(3rem, 8vh, 6rem); }
+  .show__stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; max-width: 1240px; margin: 0 auto; }
+  .show__fig { position: relative; margin: 0; aspect-ratio: 3 / 4; max-height: 86vh; width: 100%; justify-self: center; overflow: hidden; background: #161310; border-radius: 2px; }
+  .show__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .show__img.is-on { opacity: 1; z-index: 1; }
+  .show__img.is-in { z-index: 2; opacity: 1; clip-path: inset(0 0 100% 0); }
+  .show__img.is-in.go { clip-path: inset(0 0 0 0); transition: clip-path .85s cubic-bezier(.65,0,.35,1); }
+  .show__img.is-fade { z-index: 2; opacity: 0; filter: blur(8px); }
+  .show__img.is-fade.go { opacity: 1; filter: blur(0); transition: opacity .6s ease, filter .6s ease; }
+  .show__sweep { position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 3; opacity: 0; background: linear-gradient(90deg, transparent, rgb(255 236 210 / .9), transparent); box-shadow: 0 0 24px 4px rgb(255 200 140 / .35); }
+  .show__sweep.go { animation: sweep .85s cubic-bezier(.65,0,.35,1); }
+  @keyframes sweep { 0% { opacity: 1; transform: translateY(0); } 92% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--h) * 1px)); } }
+  .show__cap { position: absolute; z-index: 4; left: 1rem; bottom: .9rem; font-size: var(--sc-t-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink); text-shadow: 0 1px 10px rgb(0 0 0 / .8); }
+  .show__who { color: var(--sc-ink-soft); }
+  .show__h { font-size: clamp(2.2rem, 1rem + 2.6vw, 3.6rem); line-height: 1; margin: 0 0 1.6rem; }
+  .show__models { display: flex; gap: .4rem; margin-bottom: 1.4rem; }
+  .show__models button { all: unset; cursor: pointer; min-height: 44px; padding: 0 1rem; display: inline-flex; align-items: center; border-radius: 999px; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); box-shadow: inset 0 0 0 1px rgb(242 237 230 / .2); transition: color .2s, box-shadow .2s, background-color .2s; }
+  .show__models button:hover { color: var(--sc-ink); }
+  .show__models button[aria-pressed="true"] { color: var(--sc-canvas); background: var(--sc-ink); box-shadow: none; }
+  .show__looks { list-style: none; margin: 0 0 1.4rem; padding: 0; border-top: 1px solid rgb(242 237 230 / .12); }
+  .show__looks button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 56px; padding: .8rem 0; display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .6rem; border-bottom: 1px solid rgb(242 237 230 / .12); color: var(--sc-ink-soft); transition: color .2s; }
+  .show__looks button:hover, .show__looks button[aria-pressed="true"] { color: var(--sc-ink); }
+  .show__looks .n { font-family: var(--sc-font-display); font-style: italic; font-size: var(--sc-t-lg); }
+  .show__looks .t { font-family: var(--sc-font-display); font-size: var(--sc-t-lg); }
+  .show__looks .f { font-size: var(--sc-t-xs); letter-spacing: .1em; text-transform: uppercase; text-align: right; }
+  .show__looks .sw { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-left: .5rem; vertical-align: middle; background: var(--c); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .25); }
+  .show__looks button[aria-pressed="true"] .t::after { content: ""; display: inline-block; width: 1.6rem; height: 1px; background: var(--sc-accent); margin-left: .7rem; vertical-align: middle; }
+  .show__note { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); line-height: 1.6; margin: 0 0 1.4rem; }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; max-width: 1240px; margin: 0 auto; padding: clamp(4rem, 12vh, 9rem) var(--sc-gutter); }
+  .about__h { font-size: var(--sc-t-3xl); line-height: 1.02; margin: 0 0 1.6rem; }
+  .about .sc-body { color: var(--sc-ink); opacity: .86; line-height: 1.7; max-width: 34rem; margin: 0 0 1.1rem; }
+  .about__facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.4rem; margin: 2.4rem 0 0; }
+  .about__facts dt { font-family: var(--sc-font-display); font-size: var(--sc-t-3xl); line-height: 1; color: var(--sc-ink); }
+  .about__facts dd { margin: .4rem 0 0; font-size: var(--sc-t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .about__pics { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+  .about__pics figure { margin: 0; }
+  .about__pics img { width: 100%; height: auto; display: block; border-radius: 2px; }
+  .about__b { margin-top: 22% !important; }
+  .about__pics figcaption { margin-top: .7rem; font-size: var(--sc-t-xs); letter-spacing: .08em; color: var(--sc-ink-soft); }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .fit { text-align: center; padding: clamp(4rem, 12vh, 8rem) var(--sc-gutter) clamp(4rem, 10vh, 7rem); border-top: 1px solid rgb(242 237 230 / .08); }
+  .fit__h { font-size: var(--sc-t-3xl); margin: 0 0 1rem; }
+  .fit .sc-body { color: var(--sc-ink); opacity: .86; max-width: 32rem; margin: 0 auto 1.8rem; }
+  .fit .cta { min-height: 52px; padding: 0 1.6rem; font-size: var(--sc-t-base); }
+  .fit small { display: block; margin-top: 2.4rem; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); letter-spacing: .04em; }
+
+  @media (max-width: 860px) {
+    .jump { display: none; }
+    .show__stage, .about { grid-template-columns: 1fr; }
+    .show { padding-top: 5.5rem; }
+    .show__stage { gap: 1rem; }
+    .show__panel { display: contents; }
+    .show__panel .kicker { order: 0; margin: 0; }
+    .show__h { order: 1; margin: 0 0 .4rem; }
+    .show__fig { order: 2; max-height: none; height: 48svh; width: auto; aspect-ratio: 3 / 4; }
+    .show__models { order: 3; justify-content: center; margin: .2rem 0 0; }
+    .show__looks { order: 4; margin: 0; }
+    .show__looks button { min-height: 48px; padding: .5rem 0; }
+    .show__looks .f { font-size: 0; }
+    .show__looks .f .sw { width: .8rem; height: .8rem; }
+    .show__note { order: 5; margin: .6rem 0 0; }
+    .show__book { order: 6; justify-self: start; }
+    .show__h, .about__h, .fit__h { font-size: var(--sc-t-2xl); }
+    .about__facts { gap: 1.4rem; }
+    .about__facts dt { font-size: var(--sc-t-2xl); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .show__img.is-in.go, .show__img.is-fade.go, .reveal { transition: none; }
+    .show__sweep.go { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -133,6 +219,10 @@
         <li><button type="button" data-go="3">Theatre</button></li>
         <li><button type="button" data-go="4">Stage</button></li>
       </ol>
+    </nav>
+    <nav class="jump" aria-label="Sections">
+      <a href="#showcase">Showcase</a>
+      <a href="#about">About</a>
     </nav>
     <a class="cta" href="#fitting">Book a private fitting</a>
   </div>
@@ -182,16 +272,65 @@
       <p class="sc-body">Liquid silver sequins, oxblood velvet, black silk faille. Five looks, each one made to order in the atelier you just walked through.</p>
     </div>
 
-    <div class="sc-copy sc-copy--lead finale" id="fitting" data-sc-copy data-sc-window="0.862 1 0.3 0" data-for="finale">
-      <h2 class="sc-display">Your fitting, <em>by appointment.</em></h2>
-      <p class="sc-body">An hour in the atelier, after closing. We measure, you choose the cloth, and the piece is made for you alone.</p>
-      <a class="cta" href="mailto:atelier@vespera.example?subject=Private%20fitting">Book a private fitting</a>
-      <small>VESPERA atelier · Evening wear, made to order · By appointment only</small>
+    <div class="sc-copy sc-copy--lead finale" data-sc-copy data-sc-window="0.862 1 0.3 0" data-for="finale">
+      <h2 class="sc-display">The curtain is up. <em>Now, up close.</em></h2>
+      <p class="sc-body">Three women, twelve looks from the new collection. Change what each one wears and see the cloth move.</p>
+      <a class="cta cta--ghost" href="#showcase">See the showcase</a>
     </div>
   </div>
 
   <div data-sc-spacer aria-hidden="true"></div>
 </main>
+
+<div class="after">
+  <section class="show" id="showcase" aria-labelledby="show-h">
+    <div class="show__stage">
+      <figure class="show__fig">
+        <img class="show__img is-on" alt="" width="1200" height="1600" decoding="async">
+        <img class="show__img" alt="" width="1200" height="1600" decoding="async">
+        <span class="show__sweep" aria-hidden="true"></span>
+        <figcaption class="show__cap"><span class="show__who"></span> <span class="show__what"></span></figcaption>
+      </figure>
+      <div class="show__panel">
+        <p class="kicker">The showcase · Autumn–Winter</p>
+        <h2 class="sc-display show__h" id="show-h">Try the collection <em>on.</em></h2>
+        <div class="show__models" role="group" aria-label="Choose a model">
+          <button type="button" data-model="anaya" aria-pressed="true">Anaya</button>
+          <button type="button" data-model="meera" aria-pressed="false">Meera</button>
+          <button type="button" data-model="isha" aria-pressed="false">Isha</button>
+        </div>
+        <ol class="show__looks" aria-label="Choose a look"></ol>
+        <p class="show__note">Every look is made to order in the atelier and fitted on you three times. Six weeks from first fitting.</p>
+        <a class="cta show__book" href="mailto:atelier@vespera.example?subject=Private%20fitting">Book this look</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="about__text">
+      <p class="kicker">About the house</p>
+      <h2 class="sc-display about__h" id="about-h">One atelier. <em>One person at a time.</em></h2>
+      <p class="sc-body">VESPERA began as a single room above a street of closed shutters: a cutting table, a lamp, and a rule that nothing leaves before it has been fitted on the person who will wear it.</p>
+      <p class="sc-body">It is still one room. Fourteen pairs of hands draft every pattern on paper, cut every panel by hand and finish every seam with a needle. We make evening wear for the hour after dark, and we make each piece once.</p>
+      <dl class="about__facts">
+        <div><dt>14</dt><dd>hands in the atelier</dd></div>
+        <div><dt>3</dt><dd>fittings for every piece</dd></div>
+        <div><dt>60</dt><dd>hours in a single gown</dd></div>
+      </dl>
+    </div>
+    <div class="about__pics">
+      <figure class="about__a"><img src="assets/about-cutter.jpg" alt="The head cutter, silver-haired, pinning an ivory toile on a dress form by lamplight" width="1040" height="1300" loading="lazy" decoding="async"><figcaption>The head cutter, pinning a toile</figcaption></figure>
+      <figure class="about__b"><img src="assets/about-hands.jpg" alt="Hands hand-stitching the hem of an oxblood velvet gown under a desk lamp" width="1040" height="1300" loading="lazy" decoding="async"><figcaption>Every hem finished by hand</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="fit" id="fitting" aria-labelledby="fit-h">
+    <h2 class="sc-display fit__h" id="fit-h">Your fitting, <em>by appointment.</em></h2>
+    <p class="sc-body">An hour in the atelier, after closing. We measure, you choose the cloth, and the piece is made for you alone.</p>
+    <a class="cta" href="mailto:atelier@vespera.example?subject=Private%20fitting">Book a private fitting</a>
+    <small>VESPERA atelier · Evening wear, made to order · By appointment only</small>
+  </section>
+</div>
 
 <script src="scrollcraft.js"></script>
 <script>
@@ -416,6 +555,83 @@ function tick(now_) {
 }
 addEventListener('resize', () => { lastD = -1; });
 requestAnimationFrame(tick);
+
+/* ── showcase: one pose per model, the outfit changes in place ───────────────
+   Every look of a model is an edit of the same photograph, so the backdrop and
+   the pose line up and a wipe reads as the cloth changing on her. */
+const LOOKS = {
+  anaya: { name: 'Anaya', looks: [
+    ['Velvet column', 'Oxblood silk velvet', '#5a1420'], ['Ivory tuxedo', 'Satin, peak lapels', '#e9e1d2'],
+    ['Liquid silver', 'Bias-cut sequin slip', '#b9bcc2'], ['Night cape', 'Black silk faille', '#141414']] },
+  meera: { name: 'Meera', looks: [
+    ['The bow', 'Black silk faille', '#141414'], ['Midnight jumpsuit', 'Silk velvet', '#1b2240'],
+    ['Champagne slip', 'Bias-cut satin', '#d8c3a5'], ['Emerald one-shoulder', 'Draped silk', '#145c3c']] },
+  isha: { name: 'Isha', looks: [
+    ['Ivory cape', 'Crepe, chiffon cape', '#efe8dc'], ['Bronze sunray', 'Pleated lamé', '#9c7444'],
+    ['Tuxedo dress', 'Wool, satin lapels', '#141414'], ['Plum wrap', 'Silk velvet', '#4a1838']] },
+};
+const LSFX = matchMedia('(max-width: 860px)').matches ? '-m' : '';
+const lookSrc = (m, i) => `assets/looks/${m}-${i + 1}${LSFX}.jpg`;
+const fig = document.querySelector('.show__fig'), imgs = [...fig.querySelectorAll('.show__img')], sweepEl = fig.querySelector('.show__sweep');
+const who = fig.querySelector('.show__who'), whatEl = fig.querySelector('.show__what');
+const list = document.querySelector('.show__looks'), book = document.querySelector('.show__book');
+const modelBtns = [...document.querySelectorAll('.show__models button')];
+let cur = { m: 'anaya', i: 0 }, busy = null;
+const cache = new Map();
+function decoded(src) {             // every look decodes before it is shown
+  if (!cache.has(src)) { const im = new Image(); im.decoding = 'async'; im.src = src; cache.set(src, im.decode().then(() => im).catch(() => im)); }
+  return cache.get(src);
+}
+function caption() {
+  const L = LOOKS[cur.m], [t] = L.looks[cur.i];
+  who.textContent = L.name + ' ·'; whatEl.textContent = t;
+  const on = imgs.find(x => x.classList.contains('is-on'));
+  on.alt = `${L.name} wearing the ${t.toLowerCase()} look`;
+  book.href = `mailto:atelier@vespera.example?subject=${encodeURIComponent('Private fitting: ' + t)}`;
+}
+function drawList() {
+  list.innerHTML = '';
+  LOOKS[cur.m].looks.forEach(([t, f, c], i) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-pressed', String(i === cur.i));
+    b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${t}</span><span class="f">${f}<i class="sw" style="--c:${c}"></i></span>`;
+    b.addEventListener('click', () => show(cur.m, i));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+      e.preventDefault(); const n = (i + d + 4) % 4; show(cur.m, n); list.querySelectorAll('button')[n].focus();
+    });
+    li.append(b); list.append(li);
+  });
+}
+async function show(m, i) {
+  if (m === cur.m && i === cur.i) return;
+  const token = {}; busy = token;
+  const sameModel = m === cur.m;
+  const im = await decoded(lookSrc(m, i));
+  if (busy !== token) return;
+  const on = imgs.find(x => x.classList.contains('is-on')), nx = imgs.find(x => x !== on);
+  nx.className = 'show__img'; nx.src = im.src;
+  nx.classList.add(sameModel ? 'is-in' : 'is-fade');
+  void nx.offsetWidth;
+  nx.classList.add('go');
+  if (sameModel && !reduce) { sweepEl.style.setProperty('--h', fig.clientHeight); sweepEl.classList.remove('go'); void sweepEl.offsetWidth; sweepEl.classList.add('go'); }
+  cur = { m, i };
+  modelBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.model === m)));
+  if (!sameModel) drawList(); else list.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  const done = () => { on.className = 'show__img'; nx.className = 'show__img is-on'; caption(); };
+  if (reduce) done(); else setTimeout(() => { if (busy === token) done(); }, sameModel ? 870 : 620);
+}
+modelBtns.forEach(b => b.addEventListener('click', () => show(b.dataset.model, 0)));
+imgs[0].src = lookSrc('anaya', 0); drawList(); caption();
+// load prior: decode every look while the visitor is still in the flight
+const warm = () => Object.keys(LOOKS).forEach(m => LOOKS[m].looks.forEach((_, i) => decoded(lookSrc(m, i))));
+addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 1200)));
+
+/* about: a quiet rise as each block arrives */
+const rv = [...document.querySelectorAll('.about__text, .about__a, .about__b, .fit')];
+rv.forEach(el => el.classList.add('reveal'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+rv.forEach(el => io.observe(el));
 </script>
 </body>
 </html>

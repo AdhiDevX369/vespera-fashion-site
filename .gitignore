@@ -2,3 +2,8 @@
 .env.*
 node_modules/
 .DS_Store
+lab/
+node_modules/
+.DS_Store
+.env
+src/old/
