@@ -14,8 +14,7 @@ How it was made: [I built a website you walk into](https://adithyabandara.medium
 - **Showcase**: three models (Anaya, Meera, Isha), four looks each. Pick a look and
   the outfit changes in place with a top-to-bottom wipe; every look is an edit of
   the same photograph, so the pose and the set line up.
-- **Bags**: four designer bags (Nocturne, Soirée, Atelier, Crescent) on marble and velvet.
-- **Closet**: a pinned walk-in closet. Scrolling walks the camera to the gowns, the jewel case and the bag wall; sharp close-ups fade in and a detail card with gold hotspots appears at each stop.
+- **Closet**: a pinned walk-in closet holding the collection: six showcase gowns on the rail, the Soirée clutch on the jewel island and Nocturne, Atelier and Crescent on the bag wall. Scrolling walks the camera to each; sharp close-ups fade in and a detail card with gold hotspots appears at each stop.
 - **About**: the atelier story, with the head cutter and the hand-finished hem.
 - **Fitting**: book a private fitting.
 

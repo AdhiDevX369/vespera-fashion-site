@@ -234,35 +234,6 @@
   .show__fig.is-wait::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 5; background: linear-gradient(90deg, transparent, var(--sc-accent), transparent); animation: wait 1s linear infinite; }
   @keyframes wait { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 
-  /* ── designer bags ── */
-  .bags { max-width: 1320px; margin: 0 auto; padding: clamp(4rem, 12vh, 8rem) var(--sc-gutter); }
-  .bags__head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: end; margin-bottom: clamp(2.4rem, 6vh, 4rem); }
-  .bags__head .kicker { grid-column: 1 / -1; margin: 0; }
-  .bags__h { font-size: var(--sc-t-3xl); line-height: 1; margin: 0; }
-  .bags__head .sc-body { color: var(--sc-ink); opacity: .82; line-height: 1.7; margin: 0; max-width: 30rem; }
-  .bags__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); }
-  .bag { display: flex; flex-direction: column; }
-  .bag__fig { position: relative; margin: 0 0 1.1rem; aspect-ratio: 4 / 5; overflow: hidden; background: #1a0f10; border-radius: 2px; box-shadow: 0 30px 80px -34px rgb(0 0 0 / .95), 0 0 0 1px var(--gold-soft); }
-  .bag__fig img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.001); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-  .bag__sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgb(255 230 190 / .16) 48%, transparent 60%); transform: translateX(-110%); }
-  .bag:hover .bag__fig img, .bag:focus-within .bag__fig img { transform: scale(1.045); }
-  .bag:hover .bag__sheen, .bag:focus-within .bag__sheen { transform: translateX(110%); transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
-  .bag__no { margin: 0 0 .2rem; font-family: var(--sc-font-display); font-style: italic; color: var(--gold); font-size: var(--sc-t-base); }
-  .bag__name { margin: 0 0 .35rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-xl); color: var(--sc-ink); }
-  .bag__type { margin: 0 0 .7rem; font-size: var(--sc-t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink-soft); }
-  .bag__copy { margin: 0 0 1rem; font-size: var(--sc-t-sm); line-height: 1.6; color: var(--sc-ink); opacity: .78; }
-  .bag__ask { margin-top: auto; align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; color: var(--gold); text-decoration: none; font-size: var(--sc-t-xs); letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--gold-soft); }
-  .bag__ask:hover { color: #E9D7B8; border-color: var(--gold); }
-  .bag__ask:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 3px; }
-  @media (max-width: 1080px) { .bags__row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.6rem; } }
-  @media (max-width: 860px) {
-    .bags__head { grid-template-columns: 1fr; }
-    .bags__h { font-size: var(--sc-t-2xl); }
-    .bags__row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sc-gutter); gap: 1rem; margin: 0 calc(-1 * var(--sc-gutter)); padding: 0 var(--sc-gutter) .6rem; scrollbar-width: none; }
-    .bags__row::-webkit-scrollbar { display: none; }
-    .bag { flex: 0 0 78vw; scroll-snap-align: start; }
-  }
-  @media (prefers-reduced-motion: reduce) { .bag__fig img, .bag__sheen { transition: none !important; } }
 
   /* ── the closet: pinned, the camera walks in to each stop ── */
   .closet { position: relative; height: 560vh; }
@@ -275,6 +246,7 @@
   .closet__intro { position: absolute; left: var(--sc-gutter); bottom: clamp(3rem, 12vh, 7rem); max-width: 40rem; }
   .closet__h { font-size: clamp(2.6rem, 1.4rem + 4vw, 5.4rem); line-height: .98; margin: 0; text-shadow: 0 2px 30px rgb(0 0 0 / .6); }
   .closet__card { position: absolute; left: var(--sc-gutter); bottom: clamp(2rem, 8vh, 4.5rem); width: min(27rem, calc(100% - 2 * var(--sc-gutter))); padding: 1.5rem 1.6rem 1.6rem; background: rgb(14 10 9 / .62); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--gold-soft); border-radius: 3px; box-shadow: 0 30px 80px -30px rgb(0 0 0 / .9); }
+  .closet__card--right { left: auto; right: var(--sc-gutter); bottom: auto; top: 6.5rem; }
   .closet__no { margin: 0 0 .6rem; font-size: var(--sc-t-xs); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
   .closet__t { margin: 0 0 .7rem; font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-2xl); line-height: 1.05; color: var(--sc-ink); }
   .closet__t em { color: #E9D7B8; }
@@ -283,6 +255,19 @@
   .closet__outro.on { transform: translate(-50%, 0); }
   .closet__outro .kicker::before { display: none; }
   .closet__dots { position: absolute; inset: 0; pointer-events: none; }
+  .hot.act.on { pointer-events: auto; cursor: pointer; }
+  button.hot { all: unset; position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; opacity: 0; transition: opacity .45s ease; cursor: pointer; }
+  button.hot.on { opacity: 1; }
+  a.hot { text-decoration: none; }
+  .hot.act:hover span, .hot.act:focus-visible span { border-color: var(--gold); color: #fff; }
+  .hot:focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 4px; }
+  .closet__list { list-style: none; margin: .9rem 0 0; padding: 0; border-top: 1px solid rgb(201 166 107 / .18); }
+  .closet__list :is(button, a) { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: center; padding: .5rem 0; min-height: 44px; border-bottom: 1px solid rgb(201 166 107 / .12); }
+  .closet__list b { font-family: var(--sc-font-display); font-weight: 400; font-size: var(--sc-t-base); color: var(--sc-ink); }
+  .closet__list span { grid-column: 1; font-size: var(--sc-t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .closet__list i { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: var(--sc-t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .closet__list :is(button, a):hover b { color: #E9D7B8; }
+  .closet__list :is(button, a):focus-visible { outline: 2px solid var(--sc-ink); outline-offset: 2px; }
   .hot { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6rem; opacity: 0; transition: opacity .45s ease; will-change: transform; }
   .hot.on { opacity: 1; }
   .hot i { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgb(201 166 107 / .25), 0 0 18px rgb(201 166 107 / .8); flex: none; margin-left: -6px; }
@@ -297,7 +282,10 @@
   .closet__rail li.on { color: var(--gold); }
   .closet__rail li.on::after { width: 2.6rem; }
   @media (max-width: 860px) {
-    .closet__card { bottom: 1.2rem; padding: 1.1rem 1.2rem 1.2rem; }
+    .closet__card--right { left: var(--sc-gutter); right: auto; top: auto; transform: translateY(14px); }
+    .closet__card--right.on { transform: none; }
+    .closet__card { bottom: 1.2rem; padding: 1rem 1.1rem 1rem; max-height: 52svh; overflow: auto; }
+    .closet__list :is(button, a) { min-height: 40px; padding: .35rem 0; }
     .closet__t { font-size: var(--sc-t-xl); }
     .closet__rail { bottom: auto; top: 5.2rem; gap: .9rem; }
     .closet__rail li::after { display: none; }
@@ -336,7 +324,6 @@
     </nav>
     <nav class="jump" aria-label="Sections">
       <a href="#showcase">Showcase</a>
-      <a href="#bags">Bags</a>
       <a href="#closet">Closet</a>
       <a href="#about">About</a>
     </nav>
@@ -422,77 +409,49 @@
     </div>
   </section>
 
-  <section class="bags" id="bags" aria-labelledby="bags-h">
-    <header class="bags__head">
-      <p class="kicker">Leather goods · Made in the atelier</p>
-      <h2 class="sc-display bags__h" id="bags-h">Carried <em>after dark.</em></h2>
-      <p class="sc-body">Four bags, cut and stitched by the same hands as the gowns. Each one numbered, each one made to order in leather, suede or satin.</p>
-    </header>
-    <ol class="bags__row">
-        <li class="bag">
-          <figure class="bag__fig"><img data-bag="nocturne" alt="The Nocturne bag: oxblood box-calf on a black marble plinth" width="960" height="1200" loading="lazy" decoding="async"><span class="bag__sheen" aria-hidden="true"></span></figure>
-          <p class="bag__no">01</p>
-          <h3 class="bag__name">Nocturne</h3>
-          <p class="bag__type">Top-handle · Oxblood box-calf</p>
-          <p class="bag__copy">A structured evening bag with a sculpted gold clasp, cut from a single hide.</p>
-          <a class="bag__ask" href="mailto:atelier@vespera.example?subject=Nocturne%20bag%20enquiry">Price on request <span aria-hidden="true">→</span></a>
-        </li>
-        <li class="bag">
-          <figure class="bag__fig"><img data-bag="soiree" alt="The Soirée bag: duchess satin on a black marble plinth" width="960" height="1200" loading="lazy" decoding="async"><span class="bag__sheen" aria-hidden="true"></span></figure>
-          <p class="bag__no">02</p>
-          <h3 class="bag__name">Soirée</h3>
-          <p class="bag__type">Frame clutch · Duchess satin</p>
-          <p class="bag__copy">Black satin gathered into a gold frame set with crystals. Holds the essentials and nothing more.</p>
-          <a class="bag__ask" href="mailto:atelier@vespera.example?subject=Soiree%20bag%20enquiry">Price on request <span aria-hidden="true">→</span></a>
-        </li>
-        <li class="bag">
-          <figure class="bag__fig"><img data-bag="atelier" alt="The Atelier bag: ivory grained leather on a black marble plinth" width="960" height="1200" loading="lazy" decoding="async"><span class="bag__sheen" aria-hidden="true"></span></figure>
-          <p class="bag__no">03</p>
-          <h3 class="bag__name">Atelier</h3>
-          <p class="bag__type">Tote · Ivory grained leather</p>
-          <p class="bag__copy">Soft-structured, tonal stitching, slim gold hardware. From the cutting table to the car.</p>
-          <a class="bag__ask" href="mailto:atelier@vespera.example?subject=Atelier%20bag%20enquiry">Price on request <span aria-hidden="true">→</span></a>
-        </li>
-        <li class="bag">
-          <figure class="bag__fig"><img data-bag="crescent" alt="The Crescent bag: chocolate suede on a black marble plinth" width="960" height="1200" loading="lazy" decoding="async"><span class="bag__sheen" aria-hidden="true"></span></figure>
-          <p class="bag__no">04</p>
-          <h3 class="bag__name">Crescent</h3>
-          <p class="bag__type">Shoulder bag · Chocolate suede</p>
-          <p class="bag__copy">A half-moon of suede on a fine gold chain, worn close to the body.</p>
-          <a class="bag__ask" href="mailto:atelier@vespera.example?subject=Crescent%20bag%20enquiry">Price on request <span aria-hidden="true">→</span></a>
-        </li>
-    </ol>
-  </section>
-
   <section class="closet" id="closet" aria-labelledby="closet-h">
     <div class="closet__pin">
       <canvas class="closet__cv" aria-hidden="true"></canvas>
       <div class="closet__shade" aria-hidden="true"></div>
       <div class="closet__intro" data-win="0 0.1">
-        <p class="kicker">The closet · Scroll to step inside</p>
+        <p class="kicker">The closet · As it hangs</p>
         <h2 class="sc-display closet__h" id="closet-h">Walk into <em>the closet.</em></h2>
       </div>
       <div class="closet__dots" aria-hidden="true"></div>
-      <article class="closet__card" data-win="0.17 0.35">
+      <article class="closet__card closet__card--right" data-win="0.17 0.35">
         <p class="closet__no">I · The evening rail</p>
-        <h3 class="closet__t">Twelve gowns, <em>one rail.</em></h3>
-        <p>Every gown hangs on a padded oak hanger in the order it was cut: velvet, satin, faille and sequins, each one fitted three times before it is hung here.</p>
+        <h3 class="closet__t">Six looks, <em>waiting.</em></h3>
+        <ul class="closet__list">
+          <li><button type="button" data-try="anaya 0"><b>Velvet column</b><span>Oxblood silk velvet</span><i>Try on</i></button></li>
+          <li><button type="button" data-try="anaya 1"><b>Ivory tuxedo</b><span>Satin, peak lapels</span><i>Try on</i></button></li>
+          <li><button type="button" data-try="anaya 2"><b>Liquid silver</b><span>Bias-cut sequin slip</span><i>Try on</i></button></li>
+          <li><button type="button" data-try="meera 3"><b>Emerald one-shoulder</b><span>Draped silk</span><i>Try on</i></button></li>
+          <li><button type="button" data-try="isha 1"><b>Bronze sunray</b><span>Pleated lamé</span><i>Try on</i></button></li>
+          <li><button type="button" data-try="isha 3"><b>Plum wrap</b><span>Silk velvet</span><i>Try on</i></button></li>
+        </ul>
       </article>
       <article class="closet__card" data-win="0.45 0.63">
-        <p class="closet__no">II · The jewel case</p>
-        <h3 class="closet__t">The last thing <em>she puts on.</em></h3>
-        <p>Gold from a single goldsmith two streets away: sculpted earrings, signet rings and a hand-knotted pearl rope, lit from beneath the glass.</p>
+        <p class="closet__no">II · The island</p>
+        <h3 class="closet__t">Soirée, <em>and the gold.</em></h3>
+        <p>The Soirée clutch rests on the jewel case: black duchess satin gathered into a gold frame set with crystals. Beneath the glass, sculpted earrings, signet rings and a hand-knotted pearl rope.</p>
+        <ul class="closet__list">
+          <li><a href="mailto:atelier@vespera.example?subject=Soiree%20clutch%20enquiry"><b>Soirée</b><span>Frame clutch · Satin</span><i>Price on request</i></a></li>
+        </ul>
       </article>
       <article class="closet__card" data-win="0.73 0.91">
         <p class="closet__no">III · The bag wall</p>
         <h3 class="closet__t">One bag <em>to a shelf.</em></h3>
-        <p>Leather goods rest under glass on lit oak shelves, satin heels in a row below. Nothing is stacked, and nothing is handled without gloves.</p>
+        <ul class="closet__list">
+          <li><a href="mailto:atelier@vespera.example?subject=Nocturne%20bag%20enquiry"><b>Nocturne</b><span>Top-handle · Oxblood box-calf</span><i>Price on request</i></a></li>
+          <li><a href="mailto:atelier@vespera.example?subject=Atelier%20tote%20enquiry"><b>Atelier</b><span>Tote · Ivory grained leather</span><i>Price on request</i></a></li>
+          <li><a href="mailto:atelier@vespera.example?subject=Crescent%20bag%20enquiry"><b>Crescent</b><span>Shoulder bag · Chocolate suede</span><i>Price on request</i></a></li>
+        </ul>
       </article>
       <div class="closet__outro" data-win="0.95 1.01">
         <p class="kicker">By appointment</p>
         <a class="cta" href="#fitting">See it in person</a>
       </div>
-      <ol class="closet__rail" aria-hidden="true"><li>Gowns</li><li>Jewels</li><li>Bags</li></ol>
+      <ol class="closet__rail" aria-hidden="true"><li>Gowns</li><li>Island</li><li>Bags</li></ol>
     </div>
   </section>
 
@@ -829,7 +788,6 @@ async function show(m, i) {
 }
 modelBtns.forEach(b => b.addEventListener('click', () => show(b.dataset.model, 0)));
 imgs[0].src = lookSrc('anaya', 0); drawList(); caption();
-document.querySelectorAll('img[data-bag]').forEach(im => { im.src = `assets/bags/${im.dataset.bag}${LSFX}.webp`; });
 const firstLooks = Object.keys(LOOKS).map(m => counted(decoded(lookSrc(m, 0))));
 const fontsReady = counted(Promise.all([document.fonts.load('400 1em "Bodoni Moda"'), document.fonts.load('italic 400 1em "Bodoni Moda"'), document.fonts.load('400 1em Geist')]).catch(() => {}));
 const timeout = new Promise(r => setTimeout(r, 15000));      // never hold the page hostage
@@ -842,7 +800,7 @@ Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).t
   }));
   // then every other look and the About pictures, in the order a visitor meets them
   Object.keys(LOOKS).forEach(m => LOOKS[m].looks.forEach((_, i) => decoded(lookSrc(m, i))));
-  document.querySelectorAll('.about img, .bag img').forEach(im => { im.loading = 'eager'; });
+  document.querySelectorAll('.about img').forEach(im => { im.loading = 'eager'; });
   window.closetLoad();
 });
 
@@ -852,20 +810,25 @@ Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).t
    the same pixels, so the zoom never goes soft. ── */
 (() => {
   const sec = document.getElementById('closet'), cv = sec.querySelector('.closet__cv'), g = cv.getContext('2d', { alpha: false });
-  const CW = 2720, CH = 1530, RW = CW / 3, RH = CH / 3;
+  const CW = 2720, CH = 1530;
   const SFX = MOB ? '-m' : '';
   const STOPS = [
-    { k: 'gowns', x: 27, y: 605, fx: 0.42, hot: [[0.15, 0.36, 'Oxblood silk velvet, cut on the bias'], [0.38, 0.30, 'Hand-pleated satin waist'], [0.68, 0.46, '4,000 sequins, sewn by hand', 1]] },
-    { k: 'jewels', x: 907, y: 835, fx: 0.55, hot: [[0.45, 0.47, 'Signet rings, 18k gold'], [0.37, 0.66, 'Sculpted drop earrings', 1], [0.62, 0.63, 'Hand-knotted pearl rope']] },
-    { k: 'bags', x: 1813, y: 625, fx: 0.74, hot: [[0.26, 0.44, 'Quilted lambskin, ivory', 1], [0.70, 0.58, 'Box-calf top-handle, black'], [0.74, 0.13, 'Metallic python, champagne']] },
+    { k: 'gowns', x: 0, y: 424, z: 1.75, fx: 0.32, hot: [
+      [0.16, 0.55, 'Velvet column', 0, 'anaya 0'], [0.29, 0.26, 'Ivory tuxedo', 0, 'anaya 1'], [0.39, 0.76, 'Liquid silver', 0, 'anaya 2'],
+      [0.44, 0.42, 'Emerald one-shoulder', 0, 'meera 3'], [0.50, 0.62, 'Bronze sunray', 0, 'isha 1'], [0.555, 0.52, 'Plum wrap', 1, 'isha 3']] },
+    { k: 'island', x: 926, y: 804, z: 3, fx: 0.56, fd: 0.4, hot: [
+      [0.58, 0.33, 'Soirée clutch', 0, 'mail Soiree%20clutch'], [0.40, 0.69, 'Sculpted drop earrings', 1], [0.60, 0.69, 'Hand-knotted pearl rope']] },
+    { k: 'bags', x: 1813, y: 430, z: 3, fx: 0.5, fd: 0.36, hot: [
+      [0.29, 0.45, 'Nocturne', 0, 'mail Nocturne%20bag'], [0.52, 0.44, 'Atelier', 0, 'mail Atelier%20tote'], [0.74, 0.62, 'Crescent', 1, 'mail Crescent%20bag']] },
   ];
+  STOPS.forEach(s => { s.w = CW / s.z; s.h = CH / s.z; });
   const C = { x: CW / 2, y: CH * 0.52 }, MID = { x: CW / 2, y: CH * 0.56 };
   // on a tall screen only a slice of each stop fits, so aim at what matters in it
   let PORT = innerWidth < innerHeight;
-  const c = i => ({ x: STOPS[i].x + RW * (PORT ? STOPS[i].fx : 0.5), y: STOPS[i].y + RH / 2 });
+  const c = i => ({ x: STOPS[i].x + STOPS[i].w * (PORT ? STOPS[i].fx : (STOPS[i].fd ?? 0.5)), y: STOPS[i].y + STOPS[i].h / 2 });
   // [progress, centre, zoom]: hold, walk in, hold, step back, walk in...
   let KEYS;
-  const keys = () => KEYS = [[0, C, 1], [0.08, C, 1], [0.2, c(0), 3], [0.33, c(0), 3], [0.41, MID, 1.55], [0.48, c(1), 3], [0.61, c(1), 3], [0.69, MID, 1.55], [0.76, c(2), 3], [0.89, c(2), 3], [1, C, 1]];
+  const keys = () => KEYS = [[0, C, 1], [0.08, C, 1], [0.2, c(0), STOPS[0].z], [0.33, c(0), STOPS[0].z], [0.41, MID, 1.55], [0.48, c(1), STOPS[1].z], [0.61, c(1), STOPS[1].z], [0.69, MID, 1.55], [0.76, c(2), STOPS[2].z], [0.89, c(2), STOPS[2].z], [1, C, 1]];
   keys();
   let wide = null; const det = [];
   function soft(im) {             // a feathered edge so the close-up melts into the wide shot
@@ -884,7 +847,22 @@ Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).t
     STOPS.forEach((s, i) => loadImg(`assets/closet/${s.k}${SFX}.webp`).then(im => { if (im) det[i] = soft(im); dirty = true; }));
   };
   const dotsEl = sec.querySelector('.closet__dots');
-  const hots = STOPS.map(s => s.hot.map(([u, v, t, left]) => { const e = document.createElement('div'); e.className = 'hot' + (left ? ' left' : ''); e.innerHTML = `<i></i><span>${t}</span>`; dotsEl.append(e); return { e, u, v }; }));
+  const hots = STOPS.map(s => s.hot.map(([u, v, t, left, act]) => {
+    const e = document.createElement(act ? (act.startsWith('mail') ? 'a' : 'button') : 'div');
+    e.className = 'hot' + (left ? ' left' : '') + (act ? ' act' : '');
+    e.innerHTML = `<i></i><span>${t}${act ? (act.startsWith('mail') ? ' · Enquire' : ' · Try on') : ''}</span>`;
+    if (act?.startsWith('mail')) e.href = `mailto:atelier@vespera.example?subject=${act.slice(5)}%20enquiry`;
+    else if (act) { e.type = 'button'; e.dataset.try = act; }
+    if (act) e.setAttribute('aria-label', t + (act.startsWith('mail') ? ', enquire' : ', try it on'));
+    dotsEl.append(e); return { e, u, v, left };
+  }));
+  // try on: from the rail straight to that look in the showcase
+  sec.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-try]'); if (!b) return;
+    const [m, i] = b.dataset.try.split(' ');
+    document.getElementById('showcase').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => show(m, +i), reduce ? 0 : 700);
+  });
   const wins = [...sec.querySelectorAll('[data-win]')].map(e => ({ e, w: e.dataset.win.split(' ').map(Number) }));
   const rail = [...sec.querySelectorAll('.closet__rail li')];
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -910,13 +888,14 @@ Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).t
     if (wide) { const q = wide.naturalWidth / CW; g.globalAlpha = 1; g.drawImage(wide, sx * q, sy * q, w * q, h * q, 0, 0, cv.width, cv.height); }
     STOPS.forEach((s, i) => {
       const { x: cx, y: cy } = c(i), dist = Math.hypot(cam.x - cx, cam.y - cy);
-      const a = Math.min(1, Math.max(0, (cam.z - 1.7) / 0.9)) * Math.min(1, Math.max(0, 1 - dist / (RW * 0.55)));
-      const X = (s.x - sx) * sc, Y = (s.y - sy) * sc, W = RW * sc, H = RH * sc;
+      const t = (cam.z - 1) / (s.z - 1);
+      const a = Math.min(1, Math.max(0, (t - 0.5) / 0.4)) * Math.min(1, Math.max(0, 1 - dist / (s.w * 0.55)));
+      const X = (s.x - sx) * sc, Y = (s.y - sy) * sc, W = s.w * sc, H = s.h * sc;
       if (a > 0.01 && det[i]) { g.globalAlpha = a; g.drawImage(det[i], X * k, Y * k, W * k, H * k); g.globalAlpha = 1; }
       const show = a > 0.9;
       hots[i].forEach(o => {
         const px = X + o.u * W, py = Y + o.v * H, inside = px > 12 && px < vw - 12 && py > 70 && py < vh - 12;
-        o.e.style.transform = `translate(${px}px, ${py}px) translateY(-50%)`;
+        o.e.style.transform = `translate(${px}px, ${py}px) translate(${o.left ? '-100%' : '0'}, -50%)`;
         o.e.classList.toggle('on', show && inside);
       });
     });
@@ -929,7 +908,7 @@ Promise.race([Promise.all([flightReady, fontsReady, ...firstLooks]), timeout]).t
 })();
 
 /* about: a quiet rise as each block arrives */
-const rv = [...document.querySelectorAll('.bags__head, .bag, .about__text, .about__a, .about__b, .fit')];
+const rv = [...document.querySelectorAll('.about__text, .about__a, .about__b, .fit')];
 rv.forEach(el => el.classList.add('reveal'));
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 rv.forEach(el => io.observe(el));
